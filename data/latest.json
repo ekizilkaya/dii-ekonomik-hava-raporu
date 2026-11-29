@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T22:17:34.628267+00:00",
-  "as_of": "2026-11-28T22:17:34.628281+00:00",
+  "generated_at": "2026-11-29T12:07:52.546247+00:00",
+  "as_of": "2026-11-29T12:07:52.546259+00:00",
   "method_version": "v0.2",
   "stations": {
     "evds": {
@@ -24,24 +24,24 @@
   },
   "data_window": {
     "trends_start": "2016-01-01",
-    "trends_end": "2026-11-27",
+    "trends_end": "2026-11-28",
     "signal_start": "2018-11-02"
   },
   "headline": {
-    "date": "2026-11-27",
-    "durum": "fırtına",
-    "ikon": "storm",
-    "uyari_kodu": "kırmızı",
-    "korku": 0.618,
-    "korku_pct": 95.3,
+    "date": "2026-11-28",
+    "durum": "sağanak",
+    "ikon": "rain",
+    "uyari_kodu": "turuncu",
+    "korku": 0.622,
+    "korku_pct": 95.0,
     "korku_z": 1.89,
     "basinc_hpa": 994.1,
-    "risk_istahi": -0.324,
-    "belirsizlik": -0.053,
-    "bulutluluk_pct": 27.0,
+    "risk_istahi": -0.251,
+    "belirsizlik": -0.156,
+    "bulutluluk_pct": 31.0,
     "n_terms": 26,
-    "korku_7g_once": 0.804,
-    "korku_pct_30g_once": 76.3
+    "korku_7g_once": 0.776,
+    "korku_pct_30g_once": 77.9
   },
   "state_base_rates": {
     "design": {
@@ -52,11 +52,11 @@
       "güneşli": 30
     },
     "realized": {
-      "parçalı bulutlu": 45.5,
-      "güneşli": 29.7,
-      "bulutlu": 14.7,
-      "sağanak": 7.0,
-      "fırtına": 3.1
+      "parçalı bulutlu": 45.2,
+      "güneşli": 29.8,
+      "bulutlu": 14.8,
+      "sağanak": 7.1,
+      "fırtına": 3.2
     }
   },
   "clusters_latest": [
@@ -64,43 +64,43 @@
       "id": "K1_istihdam",
       "name": "İstihdam ve gelir kaybı",
       "polarity": "fear",
-      "value": 1.052
+      "value": 1.042
     },
     {
       "id": "K2_borc",
       "name": "Borç, icra ve iflas baskısı",
       "polarity": "fear",
-      "value": 0.882
+      "value": 0.774
     },
     {
       "id": "K3_makro",
       "name": "Makroekonomik kriz algısı",
       "polarity": "fear",
-      "value": 0.454
+      "value": 0.523
     },
     {
       "id": "K4_guvenli_liman",
       "name": "Güvenli liman ve panik",
       "polarity": "fear",
-      "value": 0.242
+      "value": 0.31
     },
     {
       "id": "K5_gecim",
       "name": "Geçim sıkıntısı",
       "polarity": "fear",
-      "value": 0.46
+      "value": 0.461
     },
     {
       "id": "K6_risk_istahi",
       "name": "Risk iştahı ve iyimserlik",
       "polarity": "greed",
-      "value": -0.324
+      "value": -0.251
     },
     {
       "id": "K7_politika_belirsizlik",
       "name": "Politika belirsizliği",
       "polarity": "uncertainty",
-      "value": -0.053
+      "value": -0.156
     }
   ],
   "quality": {
@@ -144,7 +144,7 @@
     "riskten_kacis_date": "2026-11-27",
     "validity": {
       "n_weeks": 46,
-      "spearman": 0.18,
+      "spearman": 0.167,
       "start": "2026-01-16",
       "end": "2026-11-27"
     },
@@ -171,25 +171,25 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 3.2343,
+        "rmse_model": 3.2331,
         "rmse_ar1": 3.248,
         "rmse_rw": 3.1363,
-        "ratio_ar1": 0.996,
+        "ratio_ar1": 0.995,
         "ratio_rw": 1.031,
         "best_bench": "rw",
         "dm_vs_ar1": {
-          "stat": 0.194,
-          "p": 0.4236,
+          "stat": 0.21,
+          "p": 0.4173,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -1.639,
-          "p": 0.9459,
+          "stat": -1.62,
+          "p": 0.9439,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -1.639,
-          "p": 0.9459,
+          "stat": -1.62,
+          "p": 0.9439,
           "n": 47
         },
         "hit_model": 0.383,
@@ -215,28 +215,28 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 4.9197,
+        "rmse_model": 4.9165,
         "rmse_ar1": 4.8888,
         "rmse_rw": 4.7667,
         "ratio_ar1": 1.006,
-        "ratio_rw": 1.032,
+        "ratio_rw": 1.031,
         "best_bench": "rw",
         "dm_vs_ar1": {
-          "stat": -0.252,
-          "p": 0.5988,
+          "stat": -0.226,
+          "p": 0.5888,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -1.374,
-          "p": 0.9119,
+          "stat": -1.344,
+          "p": 0.9073,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -1.374,
-          "p": 0.9119,
+          "stat": -1.344,
+          "p": 0.9073,
           "n": 47
         },
-        "hit_model": 0.362,
+        "hit_model": 0.383,
         "hit_ar1": 0.426,
         "coverage": 0.894,
         "start": "2023-01",
@@ -259,25 +259,25 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 4.1808,
+        "rmse_model": 4.1792,
         "rmse_ar1": 4.2379,
         "rmse_rw": 4.0459,
-        "ratio_ar1": 0.987,
+        "ratio_ar1": 0.986,
         "ratio_rw": 1.033,
         "best_bench": "rw",
         "dm_vs_ar1": {
-          "stat": 0.346,
-          "p": 0.3656,
+          "stat": 0.355,
+          "p": 0.3621,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -1.59,
-          "p": 0.9406,
+          "stat": -1.571,
+          "p": 0.9384,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -1.59,
-          "p": 0.9406,
+          "stat": -1.571,
+          "p": 0.9384,
           "n": 47
         },
         "hit_model": 0.298,
@@ -303,28 +303,28 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 3.4665,
+        "rmse_model": 3.4666,
         "rmse_ar1": 3.5033,
         "rmse_rw": 3.3977,
-        "ratio_ar1": 0.989,
+        "ratio_ar1": 0.99,
         "ratio_rw": 1.02,
         "best_bench": "rw",
         "dm_vs_ar1": {
           "stat": 0.232,
-          "p": 0.4087,
+          "p": 0.4089,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -0.644,
-          "p": 0.7386,
+          "stat": -0.645,
+          "p": 0.7388,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -0.644,
-          "p": 0.7386,
+          "stat": -0.645,
+          "p": 0.7388,
           "n": 47
         },
-        "hit_model": 0.426,
+        "hit_model": 0.404,
         "hit_ar1": 0.511,
         "coverage": 0.851,
         "start": "2023-01",
@@ -347,25 +347,25 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 2.7531,
+        "rmse_model": 2.7574,
         "rmse_ar1": 2.6422,
         "rmse_rw": 2.667,
-        "ratio_ar1": 1.042,
-        "ratio_rw": 1.032,
+        "ratio_ar1": 1.044,
+        "ratio_rw": 1.034,
         "best_bench": "ar1",
         "dm_vs_ar1": {
-          "stat": -0.624,
-          "p": 0.7321,
+          "stat": -0.649,
+          "p": 0.7402,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -0.593,
-          "p": 0.7221,
+          "stat": -0.624,
+          "p": 0.7321,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -0.624,
-          "p": 0.7321,
+          "stat": -0.649,
+          "p": 0.7402,
           "n": 47
         },
         "hit_model": 0.489,
@@ -391,28 +391,28 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 3.8339,
+        "rmse_model": 3.8363,
         "rmse_ar1": 3.7259,
         "rmse_rw": 3.4585,
-        "ratio_ar1": 1.029,
+        "ratio_ar1": 1.03,
         "ratio_rw": 1.109,
         "best_bench": "rw",
         "dm_vs_ar1": {
-          "stat": -0.905,
-          "p": 0.8148,
+          "stat": -0.924,
+          "p": 0.8199,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -1.828,
-          "p": 0.9629,
+          "stat": -1.84,
+          "p": 0.9639,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -1.828,
-          "p": 0.9629,
+          "stat": -1.84,
+          "p": 0.9639,
           "n": 47
         },
-        "hit_model": 0.435,
+        "hit_model": 0.391,
         "hit_ar1": 0.391,
         "coverage": 0.851,
         "start": "2023-01",
@@ -435,25 +435,25 @@
       "p_holm": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 1.6882,
+        "rmse_model": 1.6884,
         "rmse_ar1": 1.584,
         "rmse_rw": 1.836,
         "ratio_ar1": 1.066,
         "ratio_rw": 0.92,
         "best_bench": "ar1",
         "dm_vs_ar1": {
-          "stat": -0.849,
-          "p": 0.7998,
+          "stat": -0.851,
+          "p": 0.8003,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": 1.911,
-          "p": 0.0311,
+          "stat": 1.908,
+          "p": 0.0313,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -0.849,
-          "p": 0.7998,
+          "stat": -0.851,
+          "p": 0.8003,
           "n": 47
         },
         "hit_model": 0.596,
@@ -479,28 +479,28 @@
       "p_holm": 1.0,
       "n_oos": 46,
       "metrics": {
-        "rmse_model": 2.1559,
+        "rmse_model": 2.1628,
         "rmse_ar1": 2.1199,
         "rmse_rw": 2.1302,
-        "ratio_ar1": 1.017,
-        "ratio_rw": 1.012,
+        "ratio_ar1": 1.02,
+        "ratio_rw": 1.015,
         "best_bench": "ar1",
         "dm_vs_ar1": {
-          "stat": -0.444,
-          "p": 0.6705,
+          "stat": -0.515,
+          "p": 0.6955,
           "n": 46
         },
         "dm_vs_rw": {
-          "stat": -0.278,
-          "p": 0.6089,
+          "stat": -0.348,
+          "p": 0.6353,
           "n": 46
         },
         "dm_vs_best": {
-          "stat": -0.444,
-          "p": 0.6705,
+          "stat": -0.515,
+          "p": 0.6955,
           "n": 46
         },
-        "hit_model": 0.565,
+        "hit_model": 0.543,
         "hit_ar1": 0.587,
         "coverage": 0.826,
         "start": "2023-01",
@@ -511,40 +511,40 @@
         "status": "ok",
         "last_actual": 2.58,
         "last_month": "2026-10",
-        "model": 3.03,
-        "model_lo": 0.822,
-        "model_hi": 6.608,
+        "model": 2.91,
+        "model_lo": 0.702,
+        "model_hi": 6.505,
         "ar1": 2.48,
         "ar1_lo": 0.453,
         "ar1_hi": 6.077,
         "rw": 2.58,
         "rw_lo": 0.321,
         "rw_hi": 6.406,
-        "delta_model": 0.45,
+        "delta_model": 0.331,
         "delta_ar1": -0.1,
-        "n_days": 27,
+        "n_days": 28,
         "expected_days": 30,
-        "alpha": 100,
+        "alpha": 300,
         "contributions": [
           {
             "feature": "d_K5_gecim",
-            "value": 0.2224
+            "value": 0.1407
           },
           {
             "feature": "d_korku_gunluk",
-            "value": 0.2025
+            "value": 0.1082
           },
           {
             "feature": "d_K1_istihdam",
-            "value": 0.0859
+            "value": 0.0607
           },
           {
-            "feature": "d_K2_borc",
-            "value": -0.056
+            "feature": "d_K4_guvenli_liman",
+            "value": 0.0371
           },
           {
             "feature": "ar",
-            "value": -0.0345
+            "value": -0.0221
           }
         ]
       },
@@ -574,7 +574,7 @@
       "component": "korku",
       "status": "ok",
       "jump": 0.201,
-      "jump_pct": 80.2,
+      "jump_pct": 80.4,
       "peak_pct": 79.2
     },
     {
@@ -610,7 +610,7 @@
       "component": "korku",
       "status": "ok",
       "jump": -0.323,
-      "jump_pct": 8.3,
+      "jump_pct": 8.2,
       "peak_pct": 37.0
     }
   ]
