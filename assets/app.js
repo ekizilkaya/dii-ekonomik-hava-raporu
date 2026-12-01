@@ -273,7 +273,7 @@
     const lw = W < 520 ? 84 : 112, cols = weeks.length, gap = 2;
     const cw = Math.max(3, (W - lw - 4) / cols), chh = 22, H = rows.length * (chh + gap) + 24;
     const colors = divColors();
-    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Kümelerin haftalık seviyesi ısı haritası" });
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Arama kümelerinin haftalık ısı haritası" });
     container.insertBefore(svg, container.firstChild);
     rows.forEach((r, ri) => {
       const y = ri * (chh + gap);
@@ -298,7 +298,7 @@
       const ci = Math.floor((px - lw) / cw), ri = Math.floor(py / (chh + gap));
       if (ci < 0 || ci >= cols || ri < 0 || ri >= rows.length) return tip.hide();
       const v = rows[ri].values[ci];
-      tip.show(px / sx, py / sx, `${shortDay(weeks[ci])} ile biten hafta`, [{ color: null, value: fmt(v, 2), label: rows[ri].name }]);
+      tip.show(px / sx, py / sx, `${shortDay(weeks[ci])} bitişli hafta`, [{ color: null, value: fmt(v, 2), label: rows[ri].name }]);
     });
     hit.addEventListener("pointerleave", () => tip.hide());
   }
@@ -365,16 +365,21 @@
   ];
   const CODE_COLOR = { "sarı": "var(--warning)", "turuncu": "var(--serious)", "kırmızı": "var(--critical)" };
   const SHORT = { K1_istihdam: "İstihdam", K2_borc: "Borç", K3_makro: "Makro kriz", K4_guvenli_liman: "Güvenli liman", K5_gecim: "Geçim", K6_risk_istahi: "Risk iştahı", K7_politika_belirsizlik: "Politika" };
-  const FUND = { para_piyasasi: "Para piyasası", hisse: "Hisse", doviz_eurobond: "Döviz / eurobond", altin_kiymetli: "Altın / kıymetli", serbest: "Serbest", borclanma: "Borçlanma", degisken_karma: "Değişken / karma", katilim: "Katılım", fon_sepeti: "Fon sepeti" };
+  const FUND = { para_piyasasi: "Para piyasası", hisse: "Hisse", doviz_eurobond: "Döviz / eurobond", altin_kiymetli: "Altın / kıymetli maden", serbest: "Serbest", borclanma: "Borçlanma", degisken_karma: "Değişken / karma", katilim: "Katılım", fon_sepeti: "Fon sepeti" };
   const LABELS = {
-    kanitli: { text: "Kanıtlı katkı", color: "var(--good)" },
+    kanitli: { text: "Kanıtlanmış katkı", color: "var(--good)" },
     zayif: { text: "Zayıf kanıt", color: "var(--warning)" },
     yok: { text: "Katkı kanıtlanmadı", color: "var(--muted)" },
     yetersiz: { text: "Yetersiz veri", color: "var(--muted)" },
   };
-  const FEAT = { ar: "geçen ayın değişimi", d_korku_gunluk: "korku", d_risk_istahi_gunluk: "risk iştahı", d_belirsizlik_gunluk: "belirsizlik",
-    d_K1_istihdam: "istihdam kümesi", d_K2_borc: "borç kümesi", d_K3_makro: "makro kümesi", d_K4_guvenli_liman: "güvenli liman kümesi",
-    d_K5_gecim: "geçim kümesi", d_K6_risk_istahi: "risk iştahı kümesi", d_K7_politika_belirsizlik: "politika kümesi" };
+  const FEAT = { ar: "geçen ayın değişimi", d_korku_gunluk: "korku endeksi", d_risk_istahi_gunluk: "risk iştahı", d_belirsizlik_gunluk: "belirsizlik",
+    d_K1_istihdam: "istihdam aramaları", d_K2_borc: "borç aramaları", d_K3_makro: "makroekonomi aramaları", d_K4_guvenli_liman: "güvenli liman aramaları",
+    d_K5_gecim: "geçim sıkıntısı aramaları", d_K6_risk_istahi: "risk iştahı aramaları", d_K7_politika_belirsizlik: "politika belirsizliği aramaları" };
+  const LIVE_STATUS = {
+    "pencere henüz açılmadı": "henüz ilgili ayın veri dönemi başlamadı",
+    "özellik penceresinde yeterli veri yok": "henüz yeterli günlük veri birikmedi",
+  };
+  const capTr = (s) => (s ? s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1) : "");
 
   let S = {}; // durum
   let range = 365;
@@ -385,35 +390,40 @@
     const age = (s) => s ? (gen - parseDate(s)) / 864e5 : 99;
     const chip = (state, text, title) => { const c = el("span", { cls: "chip", title }); c.insertAdjacentHTML("afterbegin", mini[state]); c.appendChild(document.createTextNode(text)); box.appendChild(c); };
     const te = L.data_window && L.data_window.trends_end;
-    chip(age(te) <= 3 ? "ok" : "warn", `Trends · ${te ? shortDay(parseDate(te)).replace(/ \d{4}$/, "") : "yok"}`, "Son tam gün (kısmi gün kullanılmaz)");
+    chip(age(te) <= 3 ? "ok" : "warn", `Trends · ${te ? shortDay(parseDate(te)).replace(/ \d{4}$/, "") : "yok"}`, "Verisi tamamlanan son gün (henüz bitmemiş günün verisi hariç tutulur)");
     const ev = L.stations && L.stations.evds;
-    chip(ev ? (ev.ok ? (ev.detail && ev.detail.partial ? "warn" : "ok") : "bad") : "idle", ev ? (ev.ok ? "EVDS" : "EVDS hata") : "EVDS · arşiv", ev && !ev.ok ? ev.detail : "TCMB EVDS hedef serileri");
+    chip(ev ? (ev.ok ? (ev.detail && ev.detail.partial ? "warn" : "ok") : "bad") : "idle", ev ? (ev.ok ? "EVDS" : "EVDS hata") : "EVDS · arşiv", ev && !ev.ok ? ev.detail : "TCMB EVDS resmi veri serileri");
     const tf = L.tefas && L.tefas.last_date;
-    chip(age(tf) <= 4 ? "ok" : "warn", `TEFAS · ${tf ? shortDay(parseDate(tf)).replace(/ \d{4}$/, "") : "yok"}`, "Fon akımları");
-    chip("idle", "Sosyal · sentetik", "Gerçek veri ortağı gelene kadar sentetik; hiçbir göstergeye girmez");
+    chip(age(tf) <= 4 ? "ok" : "warn", `TEFAS · ${tf ? shortDay(parseDate(tf)).replace(/ \d{4}$/, "") : "yok"}`, "TEFAS yatırım fonu akımları");
+    chip("idle", "Sosyal · deneme", "Gerçek sosyal medya verisi bağlanana kadar deneme verisi kullanılır; endekslere dahil edilmez");
   }
 
   function renderHero() {
     const h = S.latest.headline, box = $("hero-main"), tiles = $("hero-tiles");
     box.textContent = ""; tiles.textContent = "";
-    if (!h) { box.appendChild(el("div", { cls: "empty", text: S.latest.note || "Manşet için yeterli veri yok." })); return; }
+    if (!h) { box.appendChild(el("div", { cls: "empty", text: S.latest.note || "Özet görünüm için yeterli veri yok." })); return; }
     const w = el("div", { cls: "weather" });
     const ic = sv("svg", { viewBox: "0 0 64 64", class: "icon", "aria-hidden": "true" }); ic.innerHTML = ICONS[h.ikon] || ICONS.unknown;
     w.appendChild(ic);
     const txt = el("div");
     txt.appendChild(el("div", { cls: "date", text: `${dayStr(parseDate(h.date))} itibarıyla` }));
-    txt.appendChild(el("div", { cls: "state", text: h.durum.charAt(0).toLocaleUpperCase("tr-TR") + h.durum.slice(1) }));
+    txt.appendChild(el("div", { cls: "state", text: capTr(h.durum) }));
     if (h.uyari_kodu) {
       const b = el("span", { cls: "badge" }); b.appendChild(el("span", { cls: "dot", style: `background:${CODE_COLOR[h.uyari_kodu]}` }));
-      b.appendChild(document.createTextNode(`${h.uyari_kodu.charAt(0).toLocaleUpperCase("tr-TR") + h.uyari_kodu.slice(1)} kod`)); txt.appendChild(b);
+      b.appendChild(document.createTextNode(`${capTr(h.uyari_kodu)} kod`)); txt.appendChild(b);
     }
     w.appendChild(txt); box.appendChild(w);
-    const fig = el("div", { cls: "hero-fig" }, [`${Math.round(h.korku_pct)}.`]); fig.appendChild(el("small", { text: "yüzdelik" })); box.appendChild(fig);
-    let ex = `Ekonomik korku aramaları son üç yılın günlerinin %${Math.round(h.korku_pct)}'${suffix(Math.round(h.korku_pct))} yüksek.`;
-    if (isNum(h.korku_pct_30g_once)) ex += ` 30 gün önce ${Math.round(h.korku_pct_30g_once)}. yüzdelikteydi.`;
+    const pct = Math.round(h.korku_pct);
+    const fig = el("div", { cls: "hero-fig" }, [`${pct}.`]); fig.appendChild(el("small", { text: "yüzdelik dilim" })); box.appendChild(fig);
+    let ex = pct <= 0
+      ? "Ekonomik korku aramaları son 3 yılın en düşük seviyesinde."
+      : pct >= 100
+        ? "Ekonomik korku aramaları son 3 yılın en yüksek seviyesinde."
+        : `Ekonomik korku aramaları, son 3 yıldaki günlerin %${pct}'${locSuffix(pct)} görülenden daha yüksek.`;
+    if (isNum(h.korku_pct_30g_once)) ex += ` 30 gün önce %${Math.round(h.korku_pct_30g_once)} seviyesindeydi.`;
     box.appendChild(el("p", { cls: "explain", text: ex }));
-    const sc = el("div", { cls: "scale", role: "img", "aria-label": `Ölçek: ${h.durum}` });
-    STATE_ORDER.forEach((s) => sc.appendChild(el("div", { cls: s.k === h.durum ? "on" : null, text: `${s.k} ${s.lo}–${s.hi}` })));
+    const sc = el("div", { cls: "scale", role: "img", "aria-label": `Hava durumu ölçeği: ${h.durum}` });
+    STATE_ORDER.forEach((s) => sc.appendChild(el("div", { cls: s.k === h.durum ? "on" : null, text: `${capTr(s.k)} ${s.lo}–${s.hi}` })));
     box.appendChild(sc);
 
     const sig = S.signal || [];
@@ -425,10 +435,10 @@
       if (hint) t.appendChild(el("div", { cls: "hint", text: hint }));
       tiles.appendChild(t);
     };
-    tile("Basınç", `${fmt(h.basinc_hpa, 0)} hPa`, prev7 && isNum(prev7.basinc_hpa) ? `7 gün önce ${fmt(prev7.basinc_hpa, 0)} hPa` : null, "1013 olağan; düşük basınç yüksek korku");
-    tile("Bulutluluk", `%${fmt(h.bulutluluk_pct, 0)}`, null, "Korku terimlerinin olağanın belirgin üstündeki payı (z > 1)");
-    tile("Risk iştahı", fmt(h.risk_istahi, 2, true), null, "z; borsa, halka arz, kripto aramaları");
-    tile("Belirsizlik", fmt(h.belirsizlik, 2, true), null, "z; politika ve seçim aramaları");
+    tile("Basınç", `${fmt(h.basinc_hpa, 0)} hPa`, prev7 && isNum(prev7.basinc_hpa) ? `7 gün önce: ${fmt(prev7.basinc_hpa, 0)} hPa` : null, "1013 hPa normal; basınç düştükçe korku artar");
+    tile("Bulutluluk", `%${fmt(h.bulutluluk_pct, 0)}`, null, "Normalin belirgin üstünde aranan korku terimlerinin oranı (z > 1)");
+    tile("Risk iştahı", fmt(h.risk_istahi, 2, true), null, "Borsa, halka arz ve kripto aramaları (z skoru; 0 = normal)");
+    tile("Belirsizlik", fmt(h.belirsizlik, 2, true), null, "Politika ve seçim aramaları (z skoru; 0 = normal)");
   }
   // Sayıya iyelik + ayrılma eki (okunuşa göre): 93'ünden, 2'sinden, 40'ından. 0-100 arası.
   const suffix = (n) => {
@@ -451,11 +461,11 @@
     const x = rows.map((r) => parseDate(r.date));
     const events = (S.latest.events || []).map((e, i) => ({ ...e, num: i + 1 }));
     lineChart($("ch-pct"), {
-      x, series: [{ label: "Korku yüzdeliği", color: "var(--s1)", values: rows.map((r) => r.korku_pct), endLabel: null }],
+      x, series: [{ label: "Korku (yüzdelik)", color: "var(--s1)", values: rows.map((r) => r.korku_pct), endLabel: null }],
       yMin: 0, yMax: 100, height: 250, refLines: [{ y: 70, label: "70 · sarı" }, { y: 85, label: "85 · turuncu" }, { y: 95, label: "95 · kırmızı" }],
-      events, yFormat: (v) => fmt(v, 0), ariaLabel: "Korku endeksinin yüzdeliği, zaman serisi",
+      events, yFormat: (v) => fmt(v, 0), ariaLabel: "Korku endeksi yüzdelik dilim zaman serisi",
     });
-    table($("tb-pct"), ["Tarih", "Yüzdelik", "Korku (z)", "Basınç (hPa)"], rows.slice().reverse().map((r) => [r.date, fmt(r.korku_pct, 1), fmt(r.korku, 2), fmt(r.basinc_hpa, 1)]), [1, 2, 3]);
+    table($("tb-pct"), ["Tarih", "Yüzdelik dilim", "Korku (z)", "Basınç (hPa)"], rows.slice().reverse().map((r) => [r.date, fmt(r.korku_pct, 1), fmt(r.korku, 2), fmt(r.basinc_hpa, 1)]), [1, 2, 3]);
 
     const comp = [
       { key: "korku", label: "Korku", color: "var(--s1)" },
@@ -468,35 +478,35 @@
       x, series: comp.map((c) => ({ label: c.label, color: c.color, values: rows.map((r) => r[c.key]) })),
       height: 240, yFormat: (v) => fmt(v, 1), tooltipFormat: (v) => fmt(v, 2), ariaLabel: "Korku, risk iştahı ve belirsizlik bileşenleri",
     });
-    table($("tb-comp"), ["Tarih", "Korku", "Risk iştahı", "Belirsizlik", "Endeksteki korku terimi"], rows.slice().reverse().map((r) => [r.date, fmt(r.korku, 2), fmt(r.risk_istahi, 2), fmt(r.belirsizlik, 2), r.n_terms]), [1, 2, 3, 4]);
+    table($("tb-comp"), ["Tarih", "Korku", "Risk iştahı", "Belirsizlik", "Aktif korku terimi"], rows.slice().reverse().map((r) => [r.date, fmt(r.korku, 2), fmt(r.risk_istahi, 2), fmt(r.belirsizlik, 2), r.n_terms]), [1, 2, 3, 4]);
   }
 
   function renderClusters() {
     const cw = S.clusters || [];
     const last = cw.slice(-52);
-    if (!last.length) { $("ch-heat").appendChild(el("div", { cls: "empty", text: "Veri yok." })); return; }
+    if (!last.length) { $("ch-heat").appendChild(el("div", { cls: "empty", text: "Gösterilecek veri yok." })); return; }
     const weeks = last.map((r) => parseDate(r.week));
     const names = Object.fromEntries((S.latest.clusters_latest || []).map((c) => [c.id, c.name]));
     const keys = Object.keys(last[0]).filter((k) => k !== "week");
     const rows = keys.map((k) => ({ key: k, short: SHORT[k] || k, name: names[k] || k, values: last.map((r) => r[k]) }));
     divLegend($("lg-heat"));
     heatmap($("ch-heat"), weeks, rows);
-    table($("tb-heat"), ["Hafta (bitiş)"].concat(rows.map((r) => r.short)), last.slice().reverse().map((r) => [r.week].concat(keys.map((k) => fmt(r[k], 2)))), rows.map((_, i) => i + 1));
+    table($("tb-heat"), ["Hafta bitişi"].concat(rows.map((r) => r.short)), last.slice().reverse().map((r) => [r.week].concat(keys.map((k) => fmt(r[k], 2)))), rows.map((_, i) => i + 1));
 
     const terms = (S.terms || []);
     const elig = terms.filter((t) => (t.eligible === "True" || t.eligible === true) && !(t.attention === "True" || t.attention === true) && isNum(t.z7));
     const top = elig.slice().sort((a, b) => b.z7 - a.z7).slice(0, 8);
     const colors = divColors();
-    barList($("ch-terms"), top.map((t) => ({ label: String(t.query).split("+")[0].trim(), value: t.z7, sub: `${SHORT[t.cluster] || t.cluster} · z (7 gün)` })),
-      { color: (d) => colors[divClass(d.value)], format: (v) => fmt(v, 2, true), ariaLabel: "En çok yükselen terimler" });
-    table($("tb-terms"), ["Terim", "Küme", "Sorgu", "Endekste", "z (7 gün)", "Sıfır payı (365 g)"], terms.map((t) => [t.id, SHORT[t.cluster] || t.cluster, t.query, (t.eligible === "True" || t.eligible === true) ? "evet" : "hayır (düşük hacim)", fmt(t.z7, 2), isNum(t.zero_share_365) ? `%${fmt(t.zero_share_365 * 100, 0)}` : "–"]), [4, 5]);
+    barList($("ch-terms"), top.map((t) => ({ label: String(t.query).split("+")[0].trim(), value: t.z7, sub: `${SHORT[t.cluster] || t.cluster} · 7 günlük ort. z` })),
+      { color: (d) => colors[divClass(d.value)], format: (v) => fmt(v, 2, true), ariaLabel: "Araması en çok artan terimler" });
+    table($("tb-terms"), ["Terim", "Küme", "Arama sorgusu", "Endekse dahil", "7 günlük ort. z", "Sıfır gün oranı (365 g)"], terms.map((t) => [t.id, SHORT[t.cluster] || t.cluster, t.query, (t.eligible === "True" || t.eligible === true) ? "Evet" : "Hayır (düşük hacim)", fmt(t.z7, 2), isNum(t.zero_share_365) ? `%${fmt(t.zero_share_365 * 100, 0)}` : "–"]), [4, 5]);
   }
 
   function renderNowcasts() {
     const box = $("nowcasts"); box.textContent = "";
     const lg = $("lg-nc"); lg.textContent = "";
-    [["Gerçekleşen", "var(--s1)"], ["Model (arama sinyalli)", "var(--s2)"], ["AR(1) kıyası", "var(--s3)"]].forEach(([t, c]) => { const s = el("span"); s.appendChild(el("i", { style: `background:${c}` })); s.appendChild(document.createTextNode(t)); lg.appendChild(s); });
-    const s = el("span"); s.appendChild(el("i", { cls: "band", style: "background:var(--s2)" })); s.appendChild(document.createTextNode("Modelin %80 aralığı")); lg.appendChild(s);
+    [["Gerçekleşen", "var(--s1)"], ["Arama verili model", "var(--s2)"], ["AR(1) referans modeli", "var(--s3)"]].forEach(([t, c]) => { const s = el("span"); s.appendChild(el("i", { style: `background:${c}` })); s.appendChild(document.createTextNode(t)); lg.appendChild(s); });
+    const s = el("span"); s.appendChild(el("i", { cls: "band", style: "background:var(--s2)" })); s.appendChild(document.createTextNode("%80 tahmin aralığı")); lg.appendChild(s);
     const hist = S.nchist || [];
     const ncs = S.latest.nowcasts || [];
     const nSkill = ncs.filter((c) => c.label === "kanitli" || c.label === "zayif").length;
@@ -504,10 +514,10 @@
     if (sum && ncs.length) {
       const per = (ncs.find((c) => c.metrics && c.metrics.start) || {}).metrics;
       sum.textContent = nSkill === 0
-        ? `Sonuç: ${per ? per.start + " – " + per.end + " döneminde" : "Örneklem dışı dönemde"} ${ncs.length} göstergenin hiçbirinde arama sinyali, son değeri tekrarlayan (rastgele yürüyüş) ya da AR(1) kıyasını istatistiksel olarak geçemedi. ` +
-          "Bu yüzden kartlardaki büyük rakamlar, örneklem dışında daha isabetli olan kıyas modelinin tahminidir. Arama sinyali bugünkü haliyle resmi göstergelerin aylık değişimini önceden haber vermiyor; algı endeksi betimleyici bir ölçüm olarak okunmalı. " +
-          "Her günün tahmini değiştirilemez biçimde arşivleniyor; yeni hipotezler yalnızca bundan sonraki verilerle sınanacak."
-        : `Sonuç: ${ncs.length} göstergenin ${nSkill} tanesinde arama sinyali kıyasları geçti (etiketlere bakın). Diğerlerinde büyük rakam kıyas modelinin tahminidir.`;
+        ? `Özet sonuç: ${per ? per.start + " – " + per.end + " arasındaki test döneminde" : "Geçmiş test döneminde"} ${ncs.length} göstergenin hiçbirinde arama verisi, son değeri baz alan (rastgele yürüyüş) veya AR(1) referans modellerinden istatistiksel olarak daha isabetli sonuç vermedi. ` +
+          "Bu nedenle kartlarda öne çıkarılan tahminler, geçmiş testlerde daha başarılı olan referans modele aittir. Mevcut haliyle arama verileri resmi göstergelerdeki aylık değişimleri önceden yakalamıyor; bu yüzden korku endeksi bir tahmin aracından çok, mevcut durumu yansıtan bir gösterge olarak değerlendirilmelidir. " +
+          "Günlük tahminler sonradan değiştirilemeyecek şekilde arşivleniyor; yeni yaklaşımlar yalnızca bundan sonra oluşacak verilerle test edilecek."
+        : `Özet sonuç: ${ncs.length} göstergeden ${nSkill} tanesinde arama verili model, referans modellerden daha isabetli sonuç verdi (detaylar kart etiketlerinde). Diğer göstergelerde ise referans modelin tahmini öne çıkarılıyor.`;
     }
     const pending = [];
     ncs.forEach((c) => {
@@ -528,24 +538,26 @@
         const [val, lo, hi] = pick;
         const fig = el("div", { cls: "nc-fig" });
         fig.appendChild(el("span", { cls: "big", text: `${u}${fmt(val, dec)}` }));
-        fig.appendChild(el("span", { cls: "range", text: `${monthStr(m)} tahmini · %80 aralık ${u}${fmt(lo, dec)} – ${u}${fmt(hi, dec)}` }));
+        fig.appendChild(el("span", { cls: "range", text: `${monthStr(m)} tahmini · %80 tahmin aralığı: ${u}${fmt(lo, dec)} – ${u}${fmt(hi, dec)}` }));
         card.appendChild(fig);
         const meta = el("p", { cls: "nc-meta" });
-        const HM = { model: "arama sinyalli model", ar1: "AR(1) kıyası", rw: "rastgele yürüyüş (son değer)" };
-        meta.appendChild(document.createTextNode(`Büyük rakam: ${HM[hm]}. Son açıklanan (${monthStr(new Date(Date.UTC(+lv.last_month.slice(0, 4), +lv.last_month.slice(5, 7) - 1, 1)))}): `));
+        const HM = { model: "arama verili model", ar1: "AR(1) referans modeli", rw: "son değer (rastgele yürüyüş)" };
+        meta.appendChild(document.createTextNode(`Gösterilen tahmin: ${HM[hm]}. Son açıklanan (${monthStr(new Date(Date.UTC(+lv.last_month.slice(0, 4), +lv.last_month.slice(5, 7) - 1, 1)))}): `));
         meta.appendChild(el("b", { text: `${u}${fmt(lv.last_actual, dec)}` }));
-        meta.appendChild(document.createTextNode(useModel ? ` · AR(1) kıyası ${u}${fmt(lv.ar1, dec)}`
-          : ` · arama sinyalli model ${u}${fmt(lv.model, dec)} (${c.label === "yetersiz" ? "karne için yeterli geçmiş yok" : "katkısı kanıtlanmadı"})`));
-        meta.appendChild(document.createTextNode(` · sinyal penceresi ${lv.n_days}/${lv.expected_days} gün`));
+        meta.appendChild(document.createTextNode(useModel ? ` · AR(1) referansı: ${u}${fmt(lv.ar1, dec)}`
+          : ` · arama verili model: ${u}${fmt(lv.model, dec)} (${c.label === "yetersiz" ? "değerlendirme için yeterli geçmiş yok" : "katkısı kanıtlanmadı"})`));
+        meta.appendChild(document.createTextNode(` · veri kapsamı: ${lv.n_days}/${lv.expected_days} gün`));
         card.appendChild(meta);
         if (useModel && lv.contributions && lv.contributions.length) {
-          const top = lv.contributions.filter((k) => k.feature !== "ar").slice(0, 2).map((k) => `${FEAT[k.feature] || k.feature} ${k.value > 0 ? "yukarı" : "aşağı"} (${fmt(k.value, 2, true)})`);
-          if (top.length) card.appendChild(el("p", { cls: "contrib", text: `Tahmini en çok çeken: ${top.join(", ")}` }));
+          const top = lv.contributions.filter((k) => k.feature !== "ar").slice(0, 2).map((k) => `${FEAT[k.feature] || k.feature} ${k.value > 0 ? "yukarı yönlü" : "aşağı yönlü"} (${fmt(k.value, 2, true)})`);
+          if (top.length) card.appendChild(el("p", { cls: "contrib", text: `Tahmini en çok etkileyenler: ${top.join(", ")}` }));
         }
       } else if (lv) {
-        card.appendChild(el("p", { cls: "nc-meta", text: `${lv.month}: ${lv.status}` }));
+        const lm = /^\d{4}-\d{2}/.test(lv.month || "") ? monthStr(new Date(Date.UTC(+lv.month.slice(0, 4), +lv.month.slice(5, 7) - 1, 1))) : (lv.month || "");
+        const st = LIVE_STATUS[lv.status] || lv.status;
+        card.appendChild(el("p", { cls: "nc-meta", text: `${lm} tahmini: ${st}.` }));
       } else if (c.error) {
-        card.appendChild(el("p", { cls: "nc-meta", text: c.error }));
+        card.appendChild(el("p", { cls: "nc-meta", text: c.error === "hedef verisi yok" ? "Bu gösterge için resmi veri bulunamadı." : c.error }));
       }
       const h = hist.filter((r) => r.target === c.id);
       const ch = el("div", { cls: "chart" }); card.appendChild(ch);
@@ -563,14 +575,14 @@
           x, height: 190, endLabels: false,
           series: [
             { label: "Gerçekleşen", color: "var(--s1)", values: h.map((r) => r.actual) },
-            { label: "Model", color: "var(--s2)", values: h.map((r) => r.model) },
-            { label: "AR(1)", color: "var(--s3)", values: h.map((r) => r.ar1) },
+            { label: "Arama verili model", color: "var(--s2)", values: h.map((r) => r.model) },
+            { label: "AR(1) referansı", color: "var(--s3)", values: h.map((r) => r.ar1) },
           ],
-          band: { lo: h.map((r) => r.lo), hi: h.map((r) => r.hi), color: "var(--s2)", label: "%80 aralık" },
+          band: { lo: h.map((r) => r.lo), hi: h.map((r) => r.hi), color: "var(--s2)", label: "%80 tahmin aralığı" },
           xLabel: monthStr, yFormat: (v) => fmt(v, c.unit === "%" ? 1 : 0), tooltipFormat: (v) => `${u}${fmt(v, dec)}`,
-          ariaLabel: `${c.name}: örneklem dışı tahminler ve gerçekleşen`,
+          ariaLabel: `${c.name}: geçmiş tahminler ve gerçekleşen değerler`,
         });
-      } else ch.appendChild(el("div", { cls: "empty", text: "Örneklem dışı geçmiş yok (yetersiz veri)." }));
+      } else ch.appendChild(el("div", { cls: "empty", text: "Geçmiş test verisi henüz yok (yetersiz veri)." }));
   }
 
   function renderScorecard() {
@@ -584,29 +596,32 @@
         isNum(m.ratio_ar1) ? `${fmt(m.ratio_ar1, 2)} / ${fmt(m.ratio_rw, 2)}` : "–", `${p} / ${isNum(c.p_holm) ? fmt(c.p_holm, 3) : "–"}`,
         isNum(m.hit_model) ? `%${fmt(m.hit_model * 100, 0)} / %${fmt(m.hit_ar1 * 100, 0)}` : "–", isNum(m.coverage) ? `%${fmt(m.coverage * 100, 0)}` : "–", lab];
     });
-    table($("scorecard"), ["Gösterge", "n (ay)", "RMSE model", "RMSE AR(1)", "RMSE RW", "Oran: AR(1) / RW", "p: ham / Holm", "Yön isabeti: model / AR(1)", "%80 aralık kapsaması", "Sonuç"], rows, [1, 2, 3, 4, 5, 6, 7, 8]);
+    table($("scorecard"), ["Gösterge", "Test (ay)", "Model RMSE", "AR(1) RMSE", "RW RMSE", "Hata oranı (AR(1) / RW)", "p değeri (ham / Holm)", "Yön isabeti (model / AR(1))", "%80 aralık kapsamı", "Sonuç"], rows, [1, 2, 3, 4, 5, 6, 7, 8]);
     const per = cards.map((c) => c.metrics).find((m) => m && m.start);
-    if (per) $("scorecard").appendChild(el("p", { cls: "sub", style: "padding:8px 10px;margin:0", text: `Örneklem dışı dönem: ${per.start} – ${per.end} (her ay yalnızca önceki verilerle yeniden tahmin).` }));
+    if (per) $("scorecard").appendChild(el("p", { cls: "sub", style: "padding:8px 10px;margin:0", text: `Test dönemi (örneklem dışı): ${per.start} – ${per.end}. Her ay yalnızca o tarihten önceki verilerle yeniden tahmin yapılmıştır.` }));
     const n = { kanitli: 0, zayif: 0, yok: 0, yetersiz: 0 };
     cards.forEach((c) => (n[c.label] = (n[c.label] || 0) + 1));
-    $("score-note").textContent = `${cards.length} göstergeden ${n.kanitli}'${locSuffix(n.kanitli)} kanıtlı katkı, ${n.zayif}'${locSuffix(n.zayif)} zayıf kanıt var; ${n.yok + n.yetersiz}'${locSuffix(n.yok + n.yetersiz)} arama sinyali basit kıyasları istatistiksel olarak geçemedi. ` +
-      "Yön isabeti, aylık değişimin işaretinin doğru tahmin edildiği ayların payıdır. Aralık kapsaması %80'e yakın olmalıdır; çok düşükse belirsizlik eksik, çok yüksekse fazla gösterilmektedir.";
+    const leadNote = n.kanitli === 0 && n.zayif === 0
+      ? `${cards.length} göstergenin hiçbirinde arama verisi, temel referans modellerinden istatistiksel olarak daha iyi sonuç vermedi.`
+      : `${cards.length} göstergeden ${n.kanitli} tanesinde kanıtlanmış katkı, ${n.zayif} tanesinde zayıf kanıt görüldü; ${n.yok + n.yetersiz} tanesinde ise arama verisi temel referansları istatistiksel olarak aşamadı.`;
+    $("score-note").textContent = leadNote +
+      " Yön isabeti, aylık değişimin artış mı düşüş mü olacağının doğru bilindiği ayların oranıdır. %80 aralık kapsamının %80'e yakın olması beklenir; bu oranın çok düşük olması belirsizliğin az, çok yüksek olması ise gereğinden fazla tahmin edildiğini gösterir.";
   }
 
   function renderEvents() {
     const ev = S.latest.events || [];
     const rows = ev.map((e, i) => {
-      let key = "idle", txt = "veri yok (sinyal bu tarihten sonra başlıyor)";
+      let key = "idle", txt = "Veri yok (endeks bu tarihten sonra başlıyor)";
       if (e.status === "ok") {
-        if (e.jump_pct >= 90) { key = "ok"; txt = "belirgin yükseliş"; }
-        else if (e.jump_pct >= 75) { key = "warn"; txt = "zayıf yükseliş"; }
-        else { key = "bad"; txt = "yükseliş yok"; }
+        if (e.jump_pct >= 90) { key = "ok"; txt = "Belirgin yükseliş"; }
+        else if (e.jump_pct >= 75) { key = "warn"; txt = "Sınırlı yükseliş"; }
+        else { key = "bad"; txt = "Yükseliş yok"; }
       }
       const v = el("span", { cls: "verdict" }); v.insertAdjacentHTML("afterbegin", mini[key]); v.appendChild(document.createTextNode(txt));
       return [String(i + 1), e.name, dayStr(parseDate(e.date)), e.component === "korku" ? "Korku" : "Belirsizlik",
         e.status === "ok" ? fmt(e.jump, 2, true) : "–", e.status === "ok" ? `${fmt(e.jump_pct, 0)}.` : "–", isNum(e.peak_pct) ? `${fmt(e.peak_pct, 0)}.` : "–", v];
     });
-    table($("events"), ["#", "Olay", "Tarih", "Bileşen", "Sıçrama (z)", "Sıçrama yüzdeliği", "14 gündeki en yüksek korku yüzdeliği", "Sonuç"], rows, [0, 4, 5, 6]);
+    table($("events"), ["#", "Olay", "Tarih", "Bileşen", "Değişim (z)", "Sıçrama yüzdeliği", "14 günlük zirve (yüzdelik)", "Sonuç"], rows, [0, 4, 5, 6]);
   }
 
   function renderTefas() {
@@ -615,30 +630,30 @@
     if (rk.length) {
       lineChart($("ch-riskoff"), {
         x: rk.map((r) => parseDate(r.date)), series: [{ label: "Riskten kaçış", color: "var(--s1)", values: rk.map((r) => r.riskten_kacis) }],
-        height: 220, yFormat: (v) => fmt(v, 1), tooltipFormat: (v) => fmt(v, 2), ariaLabel: "Riskten kaçış akım endeksi",
+        height: 220, yFormat: (v) => fmt(v, 1), tooltipFormat: (v) => fmt(v, 2), ariaLabel: "Riskten kaçış endeksi",
       });
-      table($("tb-riskoff"), ["Tarih", "Endeks"], rk.slice().reverse().map((r) => [r.date, fmt(r.riskten_kacis, 2)]), [1]);
-    } else $("ch-riskoff").appendChild(el("div", { cls: "empty", text: "Endeks için en az 120 iş günü gerekir." }));
+      table($("tb-riskoff"), ["Tarih", "Endeks (z)"], rk.slice().reverse().map((r) => [r.date, fmt(r.riskten_kacis, 2)]), [1]);
+    } else $("ch-riskoff").appendChild(el("div", { cls: "empty", text: "Bu endeksin hesaplanabilmesi için en az 120 iş günlük veri gerekir." }));
     if (L && L.akim20_last) {
-      const items = Object.entries(L.akim20_last).map(([k, v]) => ({ label: FUND[k] || k, value: v, sub: "milyar TL, son 20 iş günü" })).sort((a, b) => b.value - a.value);
-      barList($("ch-flows"), items, { color: "var(--s1)", format: (v) => fmt(v, 1, true), ariaLabel: "Fon türüne göre son 20 iş günü net akım" });
+      const items = Object.entries(L.akim20_last).map(([k, v]) => ({ label: FUND[k] || k, value: v, sub: "milyar TL (son 20 iş günü)" })).sort((a, b) => b.value - a.value);
+      barList($("ch-flows"), items, { color: "var(--s1)", format: (v) => fmt(v, 1, true), ariaLabel: "Fon türüne göre son 20 iş gününde net fon akımları" });
     }
     const v = L && L.validity;
     if (v && isNum(v.spearman)) {
       const crit = 1.96 / Math.sqrt(Math.max(1, v.n_weeks - 1));
-      const strength = Math.abs(v.spearman) < 0.2 ? "zayıf" : Math.abs(v.spearman) < 0.4 ? "zayıf-orta" : "orta veya güçlü";
-      $("validity-note").textContent = `Yakınsak geçerlilik: korku endeksi ile riskten kaçış akımı arasında haftalık Spearman ρ = ${fmt(v.spearman, 2)} (${v.n_weeks} hafta, ${shortDay(parseDate(v.start))} – ${shortDay(parseDate(v.end))}). ` +
-        `İlişki ${strength}; ${Math.abs(v.spearman) > crit ? "kaba eşiği" : "kaba eşiği bile"} (±${fmt(crit, 2)}) ${Math.abs(v.spearman) > crit ? "aşıyor, ancak haftalık seriler otokorelasyonlu olduğu için bu eşik iyimserdir" : "aşmıyor"}. ` +
-        "İki ölçüm farklı şeyleri yakalıyor olabilir; TEFAS arşivi uzadıkça yeniden değerlendirilecek.";
+      const strength = Math.abs(v.spearman) < 0.2 ? "zayıf" : Math.abs(v.spearman) < 0.4 ? "zayıf–orta" : "orta veya güçlü";
+      $("validity-note").textContent = `Algı–davranış uyumu: Korku endeksi ile riskten kaçış fon akımları arasındaki haftalık korelasyon Spearman ρ = ${fmt(v.spearman, 2)} (${v.n_weeks} hafta, ${shortDay(parseDate(v.start))} – ${shortDay(parseDate(v.end))}). ` +
+        `Bu ilişki ${strength} düzeyde ve ${Math.abs(v.spearman) > crit ? `temel anlamlılık sınırını (±${fmt(crit, 2)}) aşıyor; ancak haftalık veriler ardışık dönemlerde birbirine bağlı (otokorelasyonlu) olduğu için bu sınır olduğundan iyimser görünebilir` : `temel anlamlılık sınırına (±${fmt(crit, 2)}) dahi ulaşmıyor`}. ` +
+        "İki gösterge birbirinden farklı dinamikleri yansıtıyor olabilir; TEFAS veri geçmişi uzadıkça bu ilişki yeniden incelenecektir.";
     }
   }
 
   function renderFoot() {
     const L = S.latest, f = $("foot"); f.textContent = "";
     const gen = new Date(L.generated_at);
-    f.appendChild(document.createTextNode(`Üretildi: ${gen.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })} (İstanbul) · Yöntem ${L.method_version || ""} · ` +
-      (L.data_window ? `Trends ${L.data_window.trends_start} – ${L.data_window.trends_end}, sinyal ${L.data_window.signal_start} itibarıyla · ` : "") +
-      (L.quality ? `Endekste ${L.quality.terms_eligible}/${L.quality.terms_total} terim · ` : "") + "Yatırım tavsiyesi değildir."));
+    f.appendChild(document.createTextNode(`Son güncelleme: ${gen.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })} (TSİ) · Yöntem ${L.method_version || ""} · ` +
+      (L.data_window ? `Trends verisi: ${L.data_window.trends_start} – ${L.data_window.trends_end} (endeks başlangıcı: ${L.data_window.signal_start}) · ` : "") +
+      (L.quality ? `Aktif terim: ${L.quality.terms_eligible}/${L.quality.terms_total} · ` : "") + "Yatırım tavsiyesi değildir."));
     f.appendChild(el("br"));
     f.appendChild(document.createTextNode("Veri kaynakları: Google Trends (Google LLC); TCMB Elektronik Veri Dağıtım Sistemi (EVDS); TÜİK; TEFAS (Takasbank). " +
       "Göstergeler bu verilerden türetilmiştir; kaynak kurumlar sonuçlardan sorumlu değildir."));
@@ -652,7 +667,7 @@
   function applyTheme(mode) {
     const root = document.documentElement;
     if (mode === "light" || mode === "dark") root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
-    $("theme").textContent = `Tema: ${mode === "light" ? "açık" : mode === "dark" ? "koyu" : "otomatik"}`;
+    $("theme").textContent = `Tema: ${mode === "light" ? "Açık" : mode === "dark" ? "Koyu" : "Otomatik"}`;
     try { localStorage.setItem("dii-theme", mode); } catch (e) { /* depolama yok */ }
   }
   let theme = "auto";
@@ -681,7 +696,7 @@
       renderAll();
     } catch (e) {
       $("hero-main").textContent = "";
-      $("hero-main").appendChild(el("div", { cls: "empty", text: "Veri yüklenemedi. Sayfa bir web sunucusu üzerinden açılmalı (örn. python -m http.server -d site)." }));
+      $("hero-main").appendChild(el("div", { cls: "empty", text: "Veriler yüklenemedi. Bu sayfa doğrudan dosya olarak değil, bir web sunucusu üzerinden açılmalıdır (ör. python -m http.server -d site)." }));
     }
   })();
 })();
