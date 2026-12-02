@@ -364,7 +364,12 @@
     { k: "sağanak", lo: 85, hi: 95 }, { k: "fırtına", lo: 95, hi: 100 },
   ];
   const CODE_COLOR = { "sarı": "var(--warning)", "turuncu": "var(--serious)", "kırmızı": "var(--critical)" };
-  const SHORT = { K1_istihdam: "İstihdam", K2_borc: "Borç", K3_makro: "Makro kriz", K4_guvenli_liman: "Güvenli liman", K5_gecim: "Geçim", K6_risk_istahi: "Risk iştahı", K7_politika_belirsizlik: "Politika" };
+  const SHORT = {
+    K1_istihdam: "İstihdam", K2_borc: "Borç", K3_makro: "Makro kriz", K4_guvenli_liman: "Güvenli liman",
+    K5_gecim: "Geçim", K6_risk_istahi: "Risk iştahı", K7_politika_belirsizlik: "Politika",
+    I1_konut_niyeti: "Konut niyeti", I2_kredi_likidite: "Kredi / nakit",
+    I3_harcama_guveni: "Harcama güveni", I4_butce_istihdam: "Bütçe / iş arama",
+  };
   const FUND = { para_piyasasi: "Para piyasası", hisse: "Hisse", doviz_eurobond: "Döviz / eurobond", altin_kiymetli: "Altın / kıymetli maden", serbest: "Serbest", borclanma: "Borçlanma", degisken_karma: "Değişken / karma", katilim: "Katılım", fon_sepeti: "Fon sepeti" };
   const LABELS = {
     kanitli: { text: "Kanıtlanmış katkı", color: "var(--good)" },
@@ -378,24 +383,36 @@
     d_K5_gecim: "geçim sıkıntısı aramaları", d_K6_risk_istahi: "risk iştahı aramaları", d_K7_politika_belirsizlik: "politika belirsizliği aramaları",
     l_K1_istihdam: "istihdam aramaları", l_K2_borc: "borç aramaları", l_K3_makro: "makroekonomi aramaları", l_K4_guvenli_liman: "güvenli liman aramaları",
     l_K5_gecim: "geçim sıkıntısı aramaları", l_K6_risk_istahi: "risk iştahı aramaları", l_K7_politika_belirsizlik: "politika belirsizliği aramaları",
+    d_I1_konut_niyeti: "konut niyeti aramaları", d_I2_kredi_likidite: "kredi/nakit aramaları", d_I3_harcama_guveni: "harcama güveni aramaları", d_I4_butce_istihdam: "bütçe/iş aramaları",
+    l_I1_konut_niyeti: "konut niyeti aramaları", l_I1_konut_niyeti_lag1: "önceki ay konut niyeti", l_I2_kredi_likidite: "kredi/nakit aramaları", l_I3_harcama_guveni: "harcama güveni aramaları", l_I4_butce_istihdam: "bütçe/iş aramaları",
+    h_usdtry_pct: "USD/TRY değişimi", h_bist100_pct: "BIST-100 değişimi", h_altin_pct: "gram altın değişimi",
+    h_aofm_diff: "TCMB AOFM farkı", h_aofm_lvl: "TCMB AOFM seviyesi",
+    h_konut_faiz_diff: "konut kredisi faiz farkı", h_konut_faiz_lvl: "konut kredisi faizi",
+    h_ihtiyac_faiz_diff: "ihtiyaç kredisi faiz farkı", h_ihtiyac_faiz_lvl: "ihtiyaç kredisi faizi",
+    h_mevduat_faiz_diff: "mevduat faizi farkı", h_mevduat_faiz_lvl: "mevduat faizi",
+    h_kart_toplam_pct: "toplam kart harcaması", h_kart_market_pct: "market kart harcaması",
+    h_dth_4w_sum: "DTH 4 haftalık akım",
   };
   const LIVE_STATUS = {
     "pencere henüz açılmadı": "henüz ilgili dönemin veri penceresi başlamadı",
     "özellik penceresinde yeterli veri yok": "henüz yeterli günlük veri birikmedi",
+    "EVDS öncü verisi henüz eksik": "ilgili dönem için EVDS öncü göstergeleri henüz tamamlanmadı",
     "mevsimsel gecikme verisi eksik": "geçen yılın aynı ayı için resmi veri eksik",
     "yetersiz eğitim verisi": "model eğitimi için yeterli geçmiş yok",
   };
   const ALT_LABEL = { ar1_level: "AR(1) seviye", ar1_diff: "AR(1) fark", sar1: "Mevsimsel AR(1)", weekly_seasonal: "Haftalık mevsimsel" };
   const ALT_SHORT = { ar1_level: "AR(1)-sev.", ar1_diff: "AR(1)-fark", sar1: "Mevsimsel", weekly_seasonal: "Hf. mevsimsel" };
   function benchLabel(key, altName, targetType) {
-    if (key === "model") return "arama verili model";
+    if (key === "model") return "EVDS + arama modeli";
+    if (key === "hard") return "yalnız EVDS öncü modeli";
     if (key === "rw") return "son değer (rastgele yürüyüş)";
     if (key === "ar1") return targetType === "diff" ? "AR(1) fark modeli" : "AR(1) seviye modeli";
     if (key === "alt") return ALT_LABEL[altName] || "referans model";
     return key || "referans model";
   }
   function benchShort(key, altName, targetType) {
-    if (key === "model") return "arama modeli";
+    if (key === "model") return "EVDS+Arama";
+    if (key === "hard") return "Yalnız EVDS";
     if (key === "rw") return "RW";
     if (key === "ar1") return targetType === "diff" ? "AR(1)-fark" : "AR(1)-sev.";
     if (key === "alt") return ALT_SHORT[altName] || "kıyas";
@@ -431,7 +448,9 @@
     const te = L.data_window && L.data_window.trends_end;
     chip(age(te) <= 3 ? "ok" : "warn", `Trends · ${te ? shortDay(parseDate(te)).replace(/ \d{4}$/, "") : "yok"}`, "Verisi tamamlanan son gün (henüz bitmemiş günün verisi hariç tutulur)");
     const ev = L.stations && L.stations.evds;
-    chip(ev ? (ev.ok ? (ev.detail && ev.detail.partial ? "warn" : "ok") : "bad") : "idle", ev ? (ev.ok ? "EVDS" : "EVDS hata") : "EVDS · arşiv", ev && !ev.ok ? ev.detail : "TCMB EVDS resmi veri serileri");
+    const indN = L.data_window && L.data_window.indicators_count;
+    const evTip = ev && !ev.ok ? ev.detail : `TCMB EVDS resmi hedefler${indN ? ` ve ${indN} sert öncü gösterge` : ""}`;
+    chip(ev ? (ev.ok ? (ev.detail && ev.detail.partial ? "warn" : "ok") : "bad") : "idle", ev ? (ev.ok ? "EVDS" : "EVDS hata") : "EVDS · arşiv", evTip);
     const tf = L.tefas && L.tefas.last_date;
     chip(age(tf) <= 4 ? "ok" : "warn", `TEFAS · ${tf ? shortDay(parseDate(tf)).replace(/ \d{4}$/, "") : "yok"}`, "TEFAS yatırım fonu akımları");
     chip("idle", "Sosyal · deneme", "Gerçek sosyal medya verisi bağlanana kadar deneme verisi kullanılır; endekslere dahil edilmez");
@@ -541,15 +560,23 @@
     table($("tb-terms"), ["Terim", "Küme", "Arama sorgusu", "Endekse dahil", "7 günlük ort. z", "Sıfır gün oranı (365 g)"], terms.map((t) => [t.id, SHORT[t.cluster] || t.cluster, t.query, (t.eligible === "True" || t.eligible === true) ? "Evet" : "Hayır (düşük hacim)", fmt(t.z7, 2), isNum(t.zero_share_365) ? `%${fmt(t.zero_share_365 * 100, 0)}` : "–"]), [4, 5]);
   }
 
+  function cardVerdict(c) {
+    if (c.label === "kanitli") return { text: "Kanıtlanmış katkı", color: "var(--good)" };
+    if (c.label === "zayif") return { text: "Zayıf kanıt (EVDS+Arama)", color: "var(--warning)" };
+    if (c.hard_label === "kanitli") return { text: "Kanıtlanmış EVDS katkısı", color: "var(--good)" };
+    if (c.hard_label === "zayif") return { text: "Zayıf EVDS katkısı", color: "var(--warning)" };
+    return LABELS[c.label] || LABELS.yetersiz;
+  }
+
   function renderNowcasts() {
     const box = $("nowcasts"); box.textContent = "";
     const lg = $("lg-nc"); lg.textContent = "";
-    [["Gerçekleşen", "var(--s1)"], ["Arama verili model", "var(--s2)"], ["En iyi referans modeli", "var(--s3)"]].forEach(([t, c]) => { const s = el("span"); s.appendChild(el("i", { style: `background:${c}` })); s.appendChild(document.createTextNode(t)); lg.appendChild(s); });
+    [["Gerçekleşen", "var(--s1)"], ["EVDS + Arama modeli", "var(--s2)"], ["En iyi referans modeli", "var(--s3)"]].forEach(([t, c]) => { const s = el("span"); s.appendChild(el("i", { style: `background:${c}` })); s.appendChild(document.createTextNode(t)); lg.appendChild(s); });
     const s = el("span"); s.appendChild(el("i", { cls: "band", style: "background:var(--s2)" })); s.appendChild(document.createTextNode("%80 tahmin aralığı")); lg.appendChild(s);
     const hist = S.nchist || [];
     const ncs = S.latest.nowcasts || [];
-    const nKanit = ncs.filter((c) => c.label === "kanitli").length;
-    const nZayif = ncs.filter((c) => c.label === "zayif").length;
+    const nKanit = ncs.filter((c) => c.label === "kanitli" || c.hard_label === "kanitli").length;
+    const nZayif = ncs.filter((c) => c.label !== "kanitli" && c.hard_label !== "kanitli" && (c.label === "zayif" || c.hard_label === "zayif")).length;
     const nLive = ncs.filter((c) => c.live && c.live.status === "ok").length;
     const nReleased = ncs.filter((c) => c.live && c.live.status !== "ok" && isNum(c.live.last_actual)).length;
     const sum = $("nc-summary");
@@ -561,8 +588,8 @@
           ? `Güncel durum: ${ncs.length} göstergenin tamamında son resmi veriler açıklandı; yeni dönemin günlük veri penceresi birikiyor. `
           : `Güncel durum: ${ncs.length} göstergeden ${nLive} tanesinde canlı tahmin aktif; ${nReleased} tanesinde ise son resmi veriler açıklandı ve yeni dönemin günlük veri penceresi birikiyor. `;
       const testTxt = nKanit === 0 && nZayif === 0
-        ? `Geriye dönük değerlendirme (${per ? per.start + " – " + per.end : "tasarım dönemi"}): hiçbir göstergede arama verisi, en iyi referans modelini istatistiksel olarak aşmadı; bu nedenle kartlarda en isabetli referans model öne çıkarılır.`
-        : `Geriye dönük değerlendirme (${per ? per.start + " – " + per.end : "tasarım dönemi"}): ${ncs.length} göstergeden ${nKanit} tanesinde kanıtlanmış katkı, ${nZayif} tanesinde zayıf kanıt görüldü (Holm düzeltmesi sonrası hiçbirinde kesin istatistiksel anlamlılık yok). v0.3 model ailesi 2 Aralık 2026'da sabitlendiğinden kesin sınama bundan sonraki değiştirilemez gölge dönemde yapılacaktır.`;
+        ? `Geriye dönük değerlendirme (${per ? per.start + " – " + per.end : "tasarım dönemi"}): hiçbir göstergede dışsal katmanlar, en iyi referans modelini istatistiksel olarak aşmadı; bu nedenle kartlarda en isabetli referans model öne çıkarılır.`
+        : `Geriye dönük değerlendirme (${per ? per.start + " – " + per.end : "tasarım dönemi"}): ${ncs.length} göstergeden ${nKanit} tanesinde Holm sonrası kanıtlanmış katkı, ${nZayif} tanesinde zayıf kanıt görüldü. v0.4 model ailesi 2 Aralık 2026'da sabitlendiğinden kesin sınama bundan sonraki değiştirilemez gölge dönemde yapılacaktır.`;
       sum.textContent = liveIntro + testTxt;
     }
     const pending = [];
@@ -575,7 +602,7 @@
       ht.appendChild(h3);
       ht.appendChild(el("p", { cls: "sub", text: `${c.release || ""}` }));
       head.appendChild(ht);
-      const L = LABELS[c.label] || LABELS.yetersiz;
+      const L = cardVerdict(c);
       const lb = el("span", { cls: "nc-label" }); lb.appendChild(el("span", { cls: "dot", style: `background:${L.color}` })); lb.appendChild(document.createTextNode(L.text));
       head.appendChild(lb); card.appendChild(head);
       const lv = c.live, sh = c.last_shadow, unit = c.unit || "";
@@ -583,11 +610,12 @@
       const altName = (lv && lv.alt_name) || (c.metrics && c.metrics.alt_name);
       const ttype = c.target_type || (c.metrics && c.metrics.target_type) || "diff";
       const hm = c.headline_model || (c.label === "kanitli" || c.label === "zayif" ? "model" : "ar1");
-      const useModel = hm === "model";
+      const useModel = hm === "model" || hm === "hard";
       const fv = (v, sign = false, compact = false) => fmtUnit(v, unit, dec, sign, compact);
       if (lv && lv.status === "ok") {
         const pick = {
           model: [lv.model, lv.model_lo, lv.model_hi],
+          hard: [lv.hard, lv.hard_lo, lv.hard_hi],
           ar1: [lv.ar1, lv.ar1_lo, lv.ar1_hi],
           rw: [lv.rw, lv.rw_lo, lv.rw_hi],
           alt: [lv.alt, lv.alt_lo, lv.alt_hi],
@@ -602,13 +630,20 @@
         const refVal = { ar1: lv.ar1, rw: lv.rw, alt: lv.alt }[bestBench];
         meta.appendChild(document.createTextNode(`Gösterilen tahmin: ${benchLabel(hm, altName, ttype)}. Son açıklanan (${periodStr(lv.last_month)}): `));
         meta.appendChild(el("b", { text: fv(lv.last_actual, false, true) }));
-        meta.appendChild(document.createTextNode(useModel
-          ? ` · en iyi kıyas (${benchShort(bestBench, altName, ttype)}): ${fv(refVal, false, true)}`
-          : ` · arama verili model: ${fv(lv.model, false, true)} (${c.label === "yetersiz" ? "yeterli geçmiş yok" : "katkısı kanıtlanmadı"})`));
+        if (hm === "model") {
+          if (isNum(lv.hard)) meta.appendChild(document.createTextNode(` · yalnız EVDS: ${fv(lv.hard, false, true)}`));
+          meta.appendChild(document.createTextNode(` · en iyi kıyas (${benchShort(bestBench, altName, ttype)}): ${fv(refVal, false, true)}`));
+        } else if (hm === "hard") {
+          meta.appendChild(document.createTextNode(` · EVDS+Arama: ${fv(lv.model, false, true)} · en iyi kıyas (${benchShort(bestBench, altName, ttype)}): ${fv(refVal, false, true)}`));
+        } else {
+          if (isNum(lv.hard)) meta.appendChild(document.createTextNode(` · yalnız EVDS: ${fv(lv.hard, false, true)}`));
+          meta.appendChild(document.createTextNode(` · EVDS+Arama: ${fv(lv.model, false, true)} (${c.label === "yetersiz" ? "yeterli geçmiş yok" : "katkısı kanıtlanmadı"})`));
+        }
         meta.appendChild(document.createTextNode(` · veri kapsamı: ${lv.n_days}/${lv.expected_days} gün`));
         card.appendChild(meta);
-        if (useModel && lv.contributions && lv.contributions.length) {
-          const top = lv.contributions.filter((k) => k.feature !== "ar").slice(0, 2).map((k) => `${FEAT[k.feature] || k.feature} ${k.value > 0 ? "yukarı yönlü" : "aşağı yönlü"} (${fmt(k.value, 2, true)})`);
+        const contribs = hm === "hard" && lv.hard_contributions ? lv.hard_contributions : lv.contributions;
+        if (useModel && contribs && contribs.length) {
+          const top = contribs.filter((k) => k.feature !== "ar").slice(0, 3).map((k) => `${FEAT[k.feature] || k.feature} ${k.value > 0 ? "yukarı yönlü" : "aşağı yönlü"} (${fmt(k.value, 2, true)})`);
           if (top.length) card.appendChild(el("p", { cls: "contrib", text: `Tahmini en çok etkileyenler: ${top.join(", ")}` }));
         }
         if (sh && isNum(sh.actual)) {
@@ -616,7 +651,7 @@
           const r1 = el("div", { cls: "nc-shadow-row" });
           r1.appendChild(document.createTextNode(`Önceki dönem (${periodStr(sh.month)}) gölge sonucu: gerçekleşen `));
           r1.appendChild(el("b", { text: fv(sh.actual, false, true) }));
-          r1.appendChild(document.createTextNode(` · önceden tahmin (${benchShort(sh.headline_model, sh.alt_name, ttype)}): ${fv(sh.headline_pred, false, true)} · arama modeli: ${fv(sh.model, false, true)} (sapma ${fmt(sh.err_model, dec, true)})`));
+          r1.appendChild(document.createTextNode(` · önceden tahmin (${benchShort(sh.headline_model, sh.alt_name, ttype)}): ${fv(sh.headline_pred, false, true)} · tam model: ${fv(sh.model, false, true)} (sapma ${fmt(sh.err_model, dec, true)})`));
           prev.appendChild(r1);
           card.appendChild(prev);
         }
@@ -692,7 +727,7 @@
         x, height: 190, endLabels: false,
         series: [
           { label: "Gerçekleşen", color: "var(--s1)", values: h.map((r) => r.actual) },
-          { label: "Arama verili model", color: "var(--s2)", values: h.map((r) => r.model) },
+          { label: "EVDS + Arama modeli", color: "var(--s2)", values: h.map((r) => r.model) },
           { label: refLbl, color: "var(--s3)", values: refVals },
         ],
         band: { lo: h.map((r) => r.lo), hi: h.map((r) => r.hi), color: "var(--s2)", label: "%80 tahmin aralığı" },
@@ -706,9 +741,10 @@
 
   function renderScorecard() {
     const cards = S.latest.nowcasts || [];
+    const hasHard = cards.some((c) => c.metrics && isNum(c.metrics.rmse_hard));
     const rows = cards.map((c) => {
       const m = c.metrics || {};
-      const L = LABELS[c.label] || LABELS.yetersiz;
+      const L = cardVerdict(c);
       const lab = el("span", { cls: "verdict" }); lab.appendChild(el("span", { cls: "dot", style: `display:inline-block;width:8px;height:8px;border-radius:50%;background:${L.color}` })); lab.appendChild(document.createTextNode(L.text));
       const p = m.dm_vs_best && isNum(m.dm_vs_best.p) ? fmt(m.dm_vs_best.p, 3) : "–";
       const bestKey = m.best_bench || "ar1";
@@ -717,28 +753,42 @@
       const bestHit = bestKey === "alt" && isNum(m.hit_alt) ? m.hit_alt : m.hit_ar1;
       const nTxt = c.n_oos ? `${c.n_oos} ${c.frequency === "weekly" ? "hf." : "ay"}` : "0";
       const ratBest = isNum(m.ratio_best) ? m.ratio_best : m.ratio_ar1;
+      if (hasHard) {
+        const ratCell = isNum(ratBest) ? `${fmt(ratBest, 2)} / ${fmt(m.ratio_hard_vs_best, 2)}` : "–";
+        const pSearch = m.dm_vs_hard && isNum(m.dm_vs_hard.p) ? fmt(m.dm_vs_hard.p, 2) : "–";
+        const searchCell = isNum(m.ratio_vs_hard) ? `${fmt(m.ratio_vs_hard, 2)} (p=${pSearch})` : "–";
+        return [c.name, nTxt, fmt(m.rmse_model, 2), fmt(m.rmse_hard, 2), bestTag,
+          ratCell, searchCell, `${p} / ${isNum(c.p_holm) ? fmt(c.p_holm, 3) : "–"}`,
+          isNum(m.hit_model) ? `%${fmt(m.hit_model * 100, 0)} / %${fmt(bestHit * 100, 0)}` : "–",
+          isNum(m.coverage) ? `%${fmt(m.coverage * 100, 0)}` : "–", lab];
+      }
       return [c.name, nTxt, fmt(m.rmse_model, 2), bestTag, fmt(m.rmse_rw, 2),
         isNum(ratBest) ? `${fmt(ratBest, 2)} / ${fmt(m.ratio_rw, 2)}` : "–",
         `${p} / ${isNum(c.p_holm) ? fmt(c.p_holm, 3) : "–"}`,
         isNum(m.hit_model) ? `%${fmt(m.hit_model * 100, 0)} / %${fmt(bestHit * 100, 0)}` : "–",
         isNum(m.coverage) ? `%${fmt(m.coverage * 100, 0)}` : "–", lab];
     });
-    table($("scorecard"), ["Gösterge", "Test", "Model RMSE", "En iyi kıyas", "RW RMSE", "Oran (en iyi / RW)", "p değeri (ham / Holm)", "Yön isabeti (model / kıyas)", "%80 aralık", "Sonuç"], rows, [1, 2, 3, 4, 5, 6, 7, 8]);
+    if (hasHard) {
+      table($("scorecard"), ["Gösterge", "Test", "Tam RMSE", "EVDS RMSE", "En iyi kıyas", "Oran (Tam / EVDS)", "Arama+ (Tam/EVDS)", "p (Tam / Holm)", "Yön isabeti", "%80 aralık", "Sonuç"], rows, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    } else {
+      table($("scorecard"), ["Gösterge", "Test", "Model RMSE", "En iyi kıyas", "RW RMSE", "Oran (en iyi / RW)", "p değeri (ham / Holm)", "Yön isabeti (model / kıyas)", "%80 aralık", "Sonuç"], rows, [1, 2, 3, 4, 5, 6, 7, 8]);
+    }
     const perM = cards.find((c) => c.metrics && c.frequency !== "weekly");
     const perW = cards.find((c) => c.metrics && c.frequency === "weekly");
     const perParts = [];
     if (perM) perParts.push(`Aylık hedefler: ${perM.metrics.start} – ${perM.metrics.end}`);
     if (perW) perParts.push(`Haftalık hedef: ${perW.metrics.start} – ${perW.metrics.end}`);
     if (perParts.length) {
-      $("scorecard").appendChild(el("p", { cls: "sub", style: "padding:8px 10px;margin:0", text: `Geriye dönük değerlendirme (${perParts.join(" · ")}). Her dönem yalnızca o tarihten önceki verilerle yeniden eğitilmiştir; v0.3 kuralları 2 Aralık 2026'da sabitlendiği için temiz sınama aşağıda gerçek zamanlı gölge dönemde yapılır.` }));
+      $("scorecard").appendChild(el("p", { cls: "sub", style: "padding:8px 10px;margin:0", text: `Geriye dönük değerlendirme (${perParts.join(" · ")}). Her dönem yalnızca o tarihten önceki verilerle yeniden eğitilmiştir; v0.4 kuralları 2 Aralık 2026'da sabitlendiği için temiz sınama aşağıda gerçek zamanlı gölge dönemde yapılır.` }));
     }
-    const n = { kanitli: 0, zayif: 0, yok: 0, yetersiz: 0 };
-    cards.forEach((c) => (n[c.label] = (n[c.label] || 0) + 1));
-    const leadNote = n.kanitli === 0 && n.zayif === 0
-      ? `${cards.length} göstergenin hiçbirinde arama verisi, en iyi referans modelinden istatistiksel olarak daha iyi sonuç vermedi.`
-      : `${cards.length} göstergeden ${n.kanitli} tanesinde kanıtlanmış katkı, ${n.zayif} tanesinde zayıf kanıt görüldü; ${n.yok + n.yetersiz} tanesinde ise arama verisi en iyi referansı aşamadı.`;
+    const nK = cards.filter((c) => c.label === "kanitli" || c.hard_label === "kanitli").length;
+    const nZ = cards.filter((c) => c.label !== "kanitli" && c.hard_label !== "kanitli" && (c.label === "zayif" || c.hard_label === "zayif")).length;
+    const nS = cards.filter((c) => c.metrics && isNum(c.metrics.ratio_vs_hard) && c.metrics.ratio_vs_hard < 1).length;
+    const leadNote = nK === 0 && nZ === 0
+      ? `${cards.length} göstergenin hiçbirinde dışsal katmanlar, en iyi zaman serisi kıyasını istatistiksel olarak aşmadı.`
+      : `${cards.length} göstergeden ${nK} tanesinde Holm sonrası kanıtlanmış katkı, ${nZ} tanesinde zayıf kanıt görüldü; ${nS} göstergede arama niyeti/algısı Yalnız EVDS katmanının hatasını daha da düşürdü (Tam/EVDS < 1).`;
     $("score-note").textContent = leadNote +
-      " Yön isabeti, bir önceki döneme göre artış/düşüş yönünün doğru bilindiği dönem oranıdır. %80 aralık kapsamının %80'e yakın olması beklenir.";
+      " Yön isabeti (tam model / en iyi kıyas), bir önceki döneme göre artış/düşüş yönünün doğru bilindiği dönem oranıdır. %80 aralık kapsamının %80'e yakın olması beklenir.";
     renderShadowScorecard();
   }
 
@@ -755,6 +805,7 @@
       return;
     }
     if (recs.length) {
+      const hasHardRec = recs.some((r) => isNum(r.hard));
       const rows = recs.map((r) => {
         const unit = r.unit || "", dec = unit === "%" ? 2 : 1;
         const fv = (v) => fmtUnit(v, unit, dec, false, true);
@@ -765,10 +816,15 @@
         else { iv.appendChild(document.createTextNode("–")); }
         const win = r.winner ? capTr(benchShort(r.winner, r.alt_name, null)) : "–";
         const refBest = isNum(r.alt) ? `${fv(r.alt)} (${benchShort("alt", r.alt_name, null)})` : fv(r.ar1);
-        return [periodShort(r.month), r.name, r.method_version || "v0.2", dt, fv(r.actual), fv(r.model), refBest, fv(r.rw),
-          fmt(r.err_model, dec, true), iv, win];
+        return hasHardRec
+          ? [periodShort(r.month), r.name, r.method_version || "v0.2", dt, fv(r.actual), fv(r.model), fv(r.hard), refBest, fv(r.rw), fmt(r.err_model, dec, true), iv, win]
+          : [periodShort(r.month), r.name, r.method_version || "v0.2", dt, fv(r.actual), fv(r.model), refBest, fv(r.rw), fmt(r.err_model, dec, true), iv, win];
       });
-      table(box, ["Dönem", "Gösterge", "Sürüm", "Son tahmin", "Gerçekleşen", "Arama modeli", "Kıyas (AR1 / Mevs.)", "RW", "Model sapması", "%80 aralık", "En yakın"], rows, [4, 5, 6, 7, 8]);
+      if (hasHardRec) {
+        table(box, ["Dönem", "Gösterge", "Sürüm", "Son tahmin", "Gerçekleşen", "Tam model", "Yalnız EVDS", "Kıyas (AR1 / Mevs.)", "RW", "Model sapması", "%80 aralık", "En yakın"], rows, [4, 5, 6, 7, 8, 9]);
+      } else {
+        table(box, ["Dönem", "Gösterge", "Sürüm", "Son tahmin", "Gerçekleşen", "Tam model", "Kıyas (AR1 / Mevs.)", "RW", "Model sapması", "%80 aralık", "En yakın"], rows, [4, 5, 6, 7, 8]);
+      }
     } else {
       box.textContent = "";
       box.appendChild(el("div", { cls: "empty", text: "Arşivlenen canlı tahminlerin ilk resmi açıklamaları bekleniyor." }));
@@ -778,15 +834,17 @@
       const parts = [];
       if (s.n_settled) {
         const w = s.wins || {};
+        const hardW = w.hard ? `, yalnız EVDS ${w.hard}` : "";
         const altW = w.alt ? `, mevsimsel/seviye kıyas ${w.alt}` : "";
-        parts.push(`${s.n_settled} açıklanan tahminde: ${s.in_interval}/${s.n_settled} gerçekleşen %80 tahmin aralığında kaldı; en düşük mutlak sapmayı arama modeli ${w.model || 0}, AR(1) ${w.ar1 || 0}, RW ${w.rw || 0}${altW} göstergede verdi.` +
-          (s.dir_total ? ` Yön isabeti: arama modeli ${s.dir_model_hits}/${s.dir_total}, AR(1) ${s.dir_ar1_hits}/${s.dir_total}.` : ""));
+        parts.push(`${s.n_settled} açıklanan tahminde: ${s.in_interval}/${s.n_settled} gerçekleşen %80 tahmin aralığında kaldı; en düşük mutlak sapmayı tam model ${w.model || 0}${hardW}, AR(1) ${w.ar1 || 0}, RW ${w.rw || 0}${altW} göstergede verdi.` +
+          (s.dir_total ? ` Yön isabeti: tam model ${s.dir_model_hits}/${s.dir_total}, AR(1) ${s.dir_ar1_hits}/${s.dir_total}.` : ""));
       }
       if (pend.length) {
         const plist = pend.map((p) => {
           const unit = p.unit || "", dec = unit === "%" ? 2 : 1;
           const fv = (v) => fmtUnit(v, unit, dec, false, true);
-          return `${p.name} (${periodShort(p.month)}: öne çıkarılan ${benchShort(p.headline_model, p.alt_name, null)} ${fv(p.headline_pred)} · arama modeli ${fv(p.model)})`;
+          const hardTxt = isNum(p.hard) ? ` · EVDS ${fv(p.hard)}` : "";
+          return `${p.name} (${periodShort(p.month)}: öne çıkarılan ${benchShort(p.headline_model, p.alt_name, null)} ${fv(p.headline_pred)} · tam model ${fv(p.model)}${hardTxt})`;
         }).join("; ");
         parts.push(`Açıklanması beklenen: ${plist}.`);
       }

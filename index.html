@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DII Ekonomik Hava Tahmin Raporu</title>
-<meta name="description" content="Google Trends aramaları ve TEFAS fon akımlarıyla Türkiye'de toplumun ekonomi algısını günlük takip eden, resmi göstergeleri açıklanmadan önce tahmin eden ve tahmin başarısını açıkça raporlayan panel.">
+<meta name="description" content="Google Trends ekonomi algısı ve harcama/işlem niyeti aramaları, TCMB EVDS öncü göstergeleri ve TEFAS fon akımlarıyla Türkiye ekonomisini günlük takip eden, resmi göstergeleri açıklanmadan önce tahmin eden ve tahmin başarısını açıkça raporlayan panel.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='13' r='6' fill='%23fab219'/%3E%3Cpath d='M9 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z' fill='%232a78d6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=0.3.0">
+<link rel="stylesheet" href="assets/style.css?v=0.4.0">
 </head>
 <body>
 <header class="top">
@@ -58,11 +58,11 @@
 
   <section class="block" aria-labelledby="h-clusters">
     <h2 id="h-clusters">Hangi aramalar öne çıkıyor?</h2>
-    <p class="lead">Arama kümelerinin haftalık seyri ve son 7 günde olağan seviyesinin en çok üzerine çıkan terimler. Kırmızı tonlar olağanın üstünü, mavi tonlar altını gösterir.</p>
+    <p class="lead">7 algı/korku kümesi ile 4 öncü işlem/harcama niyeti kümesinin haftalık seyri ve son 7 günde olağan seviyesinin en çok üzerine çıkan terimler. Kırmızı tonlar olağanın üstünü, mavi tonlar altını gösterir.</p>
     <div class="grid two">
       <div class="card">
         <h3>Son 52 haftada arama kümeleri</h3>
-        <p class="sub">Haftalık ortalama z skoru. Risk iştahı kümesinde yüksek değerler iyimserliğe işaret eder.</p>
+        <p class="sub">Haftalık ortalama z skoru. Risk iştahı, konut niyeti ve harcama güveni kümelerinde yüksek değerler canlılığa/iyimserliğe işaret eder.</p>
         <div class="legend" id="lg-heat"></div>
         <div class="chart" id="ch-heat"></div>
         <details class="tbl"><summary>Tablo olarak göster</summary><div class="tablewrap" id="tb-heat"></div></details>
@@ -79,24 +79,24 @@
   <section class="block" aria-labelledby="h-nowcast">
     <h2 id="h-nowcast">Resmi göstergeler açıklanmadan önce</h2>
     <p class="lead">Henüz açıklanmamış aylık ve haftalık resmi veriler için güncel tahminler; veri açıklandığında ise yeni dönemin penceresi dolana kadar gerçekleşen son resmi değer ile açıklanmadan önceki arşivlenmiş tahminimizin karşılaştırması gösterilir.
-      Model (v0.3), seri yapısına uygun otoregresif/mevsimsel taban üzerine 7 doğrusal bağımsız arama kümesini kısmi ridge regresyonla ekler ve her dönem yalnızca geçmiş verilerle yeniden eğitilir. Arama verisinin ek fayda sağladığı kanıtlanmamışsa en isabetli referans model öne çıkarılır.</p>
+      v0.4 katmanlı modeli, seriye özgü otoregresif/mevsimsel taban üzerine hedefle iktisadi bağı olan EVDS sert öncü göstergelerini (Katman 1) ve hedefe özgü Google Trends niyet/algı kümelerini (Katman 2) kısmi ridge regresyonla ekler. Ek fayda kanıtlanmamışsa en isabetli referans model öne çıkarılır.</p>
     <p class="note" id="nc-summary" style="margin:0 0 14px"></p>
     <div class="legend" id="lg-nc"></div>
     <div class="grid two" id="nowcasts"></div>
   </section>
 
   <section class="block" aria-labelledby="h-score">
-    <h2 id="h-score">Tahmin karnesi: arama verisi ek fayda sağlıyor mu?</h2>
-    <p class="lead">Arama verili kısmi ridge modelinin hata düzeyi (RMSE), her seri için üç referansla karşılaştırılır: rastgele yürüyüş (RW), AR(1) ve serinin yapısına uygun seviye/mevsimsel kıyas. Hata oranının 1'in altında olması modelin en iyi kıyastan daha isabetli olduğunu gösterir.
-      İstatistiksel anlamlılık (p değeri), HLN düzeltmeli tek yönlü Diebold-Mariano testi ve tüm hedefler için Holm düzeltmesiyle hesaplanır.</p>
+    <h2 id="h-score">Tahmin karnesi: EVDS öncü verisi ve arama niyeti ek fayda sağlıyor mu?</h2>
+    <p class="lead">Her gösterge için iki dışsal katman (Yalnız EVDS sert öncü verisi ve EVDS + Arama niyeti/algısı) üç zaman serisi kıyasıyla (RW, AR(1), seviye/mevsimsel kıyas) karşılaştırılır. Ayrıca tam modelin Yalnız EVDS katmanı üzerindeki saf arama katkısı (Tam/EVDS) ayrı ölçülür.
+      Hata oranının 1'in altında olması daha isabetli tahmini gösterir; istatistiksel anlamlılık HLN düzeltmeli tek yönlü Diebold-Mariano testi ve Holm düzeltmesiyle hesaplanır.</p>
     <div class="card">
-      <h3>Geriye dönük değerlendirme karnesi (v0.3 tasarım dönemi)</h3>
+      <h3>Geriye dönük değerlendirme karnesi (v0.4 tasarım dönemi)</h3>
       <div class="tablewrap" id="scorecard" style="max-height:none"></div>
       <p class="note" id="score-note"></p>
     </div>
     <div class="card" id="shadow-card" style="margin-top:14px">
       <h3>Gerçek zamanlı gölge dönem karnesi</h3>
-      <p class="sub" id="shadow-sub">Resmi veri açıklanmadan önce değiştirilemez biçimde arşivlenen son tahminler ile gerçekleşen resmi değerlerin karşılaştırması (v0.3 temiz sınama dönemi: Aralık 2026 ve sonrası aylık / 27 Kasım 2026 ve sonrası haftalık).</p>
+      <p class="sub" id="shadow-sub">Resmi veri açıklanmadan önce değiştirilemez biçimde arşivlenen son tahminler ile gerçekleşen resmi değerlerin karşılaştırması (v0.4 temiz sınama dönemi: Aralık 2026 ve sonrası aylık / 27 Kasım 2026 ve sonrası haftalık).</p>
       <div class="tablewrap" id="shadow-scorecard" style="max-height:none"></div>
       <p class="note" id="shadow-note"></p>
     </div>
@@ -135,18 +135,20 @@
     <h2 id="h-method">Yöntem ve sınırlamalar</h2>
     <div class="card">
       <h3>Ölçüm yöntemi</h3>
-      <p>Endeks, 7 konu kümesine ayrılmış 63 Google Trends sorgu grubuna dayanır. Günlük çekilen örtüşen Google Trends pencereleri okuma zamanında ortak ölçeğe getirilerek çoklu örneklem ortalamasıyla birleştirilir (v0.3); böylece Google'ın örnekleme gürültüsü azaltılır.
-        Her terim için log(1 + arama endeksi) alınarak önceki 365 günün medyanından sapması hesaplanır; ardından haftanın günü, ay, resmi tatiller, Ramazan, TÜFE ve PPK açıklama günleri ile asgari ücret dönemi gibi takvim etkilerinden arındırılır ve son bir yılın medyan mutlak sapması (MAD) ile ölçeklenir.
-        Takvim katsayıları her ay yalnızca geçmiş verilerle yeniden hesaplanır; hiçbir aşamada gelecekteki veriler kullanılmaz. Son 365 günün %20'sinden fazlasında sıfır değeri alan (düşük hacimli) terimler o gün endekse dahil edilmez; tamamlanmamış güne ait kısmi veriler atılır.</p>
+      <p>Sözlük v2, 7 algı/korku kümesi (K1–K7; 36 aktif terim) ile Choi &amp; Varian yaklaşımıyla seçilmiş 4 öncü işlem/harcama niyeti kümesinden (I1–I4; 18 aktif terim) oluşan toplam 54 Google Trends sorgu grubuna dayanır; kronik yüksek sıfır paylı 27 ölü terim v0.4'te sözlükten çıkarılmıştır.
+        Manşetteki Korku, Risk İştahı ve Belirsizlik bileşikleri tarihsel süreklilik için yalnızca K1–K7 kümelerinden hesaplanır; I1–I4 niyet kümeleri ise doğrudan ilgili resmi hedeflerin tahmininde kullanılır.
+        Günlük çekilen örtüşen Google Trends pencereleri okuma zamanında ortak ölçeğe getirilerek çoklu örneklem ortalamasıyla birleştirilir; her terim için log(1 + arama endeksi) alınarak önceki 365 günün medyanından sapması hesaplanır, takvim etkilerinden (haftanın günü, ay, resmi tatiller, Ramazan, TÜFE/PPK günleri, asgari ücret dönemi) yalnızca geçmiş verilerle arındırılır ve son bir yılın MAD değeriyle ölçeklenir.
+        Son 365 günün %20'sinden fazlasında sıfır değeri alan terimler o gün dışarıda bırakılır; tamamlanmamış güne ait kısmi veriler atılır.</p>
       <h3>Hava durumu ölçeği</h3>
       <p>Ekonomik hava durumu, korku endeksinin son 3 yıldaki yüzdelik dilimine göre belirlenir: 95 ve üzeri fırtına (kırmızı kod), 85–95 arası sağanak (turuncu kod), 70–85 arası bulutlu (sarı kod),
         30–70 arası parçalı bulutlu ve 30'un altı güneşli olarak sınıflandırılır. Bu tasarım sayesinde her durumun uzun vadede görülme sıklığı baştan dengelenmiştir (sırasıyla %5, %10, %15, %40 ve %30).
         Basınç değeri ise bir benzetmedir: 1013 hPa olağan seviyeyi temsil eder; korku endeksindeki her bir standart sapmalık artış basıncı 10 hPa düşürür.</p>
-      <h3>Tahmin modeli ve performans karnesi (v0.3)</h3>
-      <p>v0.3 model ailesi 10 resmi göstergeyi (9 aylık, 1 haftalık) kapsar ve 7 doğrusal bağımsız arama kümesini (K1–K7) kullanır. Kısmi ridge regresyonunda serinin kendi otoregresif/mevsimsel tabanı cezasız bırakılır, yalnızca arama kümeleri cezalandırılır:
-        sınırlı güven endekslerinde (TGE) seviyede AR(1), enflasyon beklentilerinde birinci fark AR(1), mevsimsel aylık serilerde (TÜFE, konut satışları) SAR(1) (y<sub>m−1</sub>, y<sub>m−12</sub>), haftalık tüketici kredilerinde ise ay içi kredi kartı ödeme döngüsünü yakalayan haftalık mevsimsel AR(1) tabanı kullanılır.
-        Her hedef, rastgele yürüyüş ve iki zaman serisi kıyası olmak üzere üç referansla karşılaştırılır; "Kanıtlanmış katkı" için modelin en iyi kıyası geçmesi ve tüm hedefler arası Holm düzeltmeli p değerinin 0,05'in altında kalması gerekir.
-        v0.3 kuralları 2 Aralık 2026'da v0.2 sonuçları incelendikten sonra sabitlenmiştir; bu nedenle 2023–2026-11 geriye dönük bir karşılaştırmadır ve v0.3'ün temiz gerçek zamanlı sınaması Aralık 2026 (aylık) / 27 Kasım 2026 (haftalık) gölge döneminden itibaren yapılır.</p>
+      <h3>Tahmin modeli ve performans karnesi (v0.4)</h3>
+      <p>v0.4 model ailesi 10 resmi göstergeyi (9 aylık, 1 haftalık) hedefe özgü katmanlı kısmi ridge regresyonla modeller. Cezasız otoregresif/mevsimsel taban (TGE'de seviye AR(1), enflasyon beklentilerinde fark AR(1), TÜFE ve konut satışlarında SAR(1), haftalık tüketici kredilerinde ay içi hafta mevsimselliği) üzerine iki dışsal katman test edilir:
+        (1) <b>Yalnız EVDS</b> katmanı — günlük piyasa verileri (USD/TRY, BIST-100, AOFM) ve TCMB'nin Perşembe yayımladığı haftalık seriler (konut/ihtiyaç/mevduat faiz farkları, kart harcamaları, parite arındırılmış 4 haftalık DTH akımı; sızıntıyı önlemek için +6 gün yayın gecikmesiyle, rejim kırılmalarına karşı durağan değişim/akım biçiminde);
+        (2) <b>EVDS + Arama</b> katmanı — hedefle iktisadi bağı olan 2–3 Google Trends niyet/algı kümesinin eklenmesi.
+        Her hedef üç zaman serisi kıyasıyla karşılaştırılır ve aramanın EVDS üzerindeki saf marjinal katkısı ayrı test edilir; "Kanıtlanmış katkı" için en iyi kıyastan düşük RMSE ve hedefler arası Holm düzeltmeli p &lt; 0,05 şartı aranır.
+        v0.4 kuralları 2 Aralık 2026'da sabitlendiğinden 2023–2026-11 geriye dönük bir tasarım karşılaştırmasıdır; temiz gerçek zamanlı sınama Aralık 2026 (aylık) / 27 Kasım 2026 (haftalık) gölge döneminden itibaren yapılır.</p>
       <h3>Sınırlamalar</h3>
       <ul>
         <li>Google Trends geçmiş verileri 2026 yılında toplu olarak çekilmiştir; ilgili tarihlerde gerçek zamanlı çekilseydi değerler küçük farklılıklar gösterebilirdi (sözde gerçek zamanlı test).</li>
@@ -163,6 +165,6 @@
 <footer>
   <div class="wrap" id="foot">DII Ekonomik Hava Tahmin Raporu</div>
 </footer>
-<script src="assets/app.js?v=0.3.0"></script>
+<script src="assets/app.js?v=0.4.0"></script>
 </body>
 </html>
