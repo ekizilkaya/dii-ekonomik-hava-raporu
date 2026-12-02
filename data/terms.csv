@@ -1,64 +1,64 @@
 id,cluster,query,attention,eligible,z7,zero_share_365
-ek_is,K1_istihdam,ek iş + evden ek iş + ek gelir,False,True,0.229,0.033
-is_ilanlari,K1_istihdam,iş ilanları + iş arıyorum,True,True,1.824,0.0
-iskur,K1_istihdam,işkur + işkur işsizlik + iş kur başvuru,False,True,2.745,0.0
-issizlik_maasi,K1_istihdam,işsizlik maaşı + işsizlik ödeneği + işsizlik maaşı başvurusu,False,True,1.244,0.0
-isten_cikarma,K1_istihdam,işten çıkarma + işten çıkarıldım + işten atıldım,False,False,,0.252
-kidem_tazminati,K1_istihdam,kıdem tazminatı + kıdem tazminatı hesaplama,False,True,0.686,0.005
-maas_odenmedi,K1_istihdam,maaş ödenmedi + maaşımı alamıyorum + maaş alacağı,False,False,,0.945
-ucretsiz_izin,K1_istihdam,ücretsiz izin + kısa çalışma ödeneği,False,True,1.126,0.178
-borc_kapatma,K2_borc,borç kapatma kredisi + borç transferi kredisi,False,False,,0.696
-findeks,K2_borc,findeks + kredi notu sorgulama + kara liste,False,True,-0.075,0.003
-icra,K2_borc,icra takibi + icra + haciz,False,True,0.442,0.0
-iflas,K2_borc,iflas + iflas etti + iflas eden firmalar,False,True,1.17,0.005
-ihtiyac_kredisi,K2_borc,ihtiyaç kredisi + ihtiyaç kredisi faiz oranları + en uygun ihtiyaç kredisi,False,True,1.288,0.0
-karsiliksiz_cek,K2_borc,karşılıksız çek + senet protesto,False,False,,0.71
-konkordato,K2_borc,konkordato + konkordato ilan eden firmalar,False,True,0.599,0.019
-kredi_karti_asgari,K2_borc,kredi kartı asgari ödeme + asgari ödeme tutarı + kredi kartı borcu,False,True,1.81,0.008
-kredi_yapilandirma,K2_borc,kredi yapılandırma + borç yapılandırma + kredi kartı yapılandırma,False,True,1.518,0.019
-varlik_yonetim,K2_borc,varlık yönetim şirketi + borç affı,False,False,,0.91
-devaluasyon,K3_makro,devalüasyon + kur şoku,False,False,,0.784
-ekonomik_kriz,K3_makro,ekonomik kriz + kriz geliyor mu + ekonomi çöküyor,False,False,,0.953
-enflasyon,K3_makro,enflasyon + enflasyon oranı + enflasyon ne kadar,False,True,1.39,0.0
-faiz_karari,K3_makro,faiz kararı + merkez bankası faiz kararı + ppk,False,True,0.986,0.047
-kredi_notu,K3_makro,kredi notu + fitch türkiye + moody's türkiye,False,True,0.09,0.055
-moratoryum,K3_makro,moratoryum + imf + imf anlaşması,False,False,,0.282
-resesyon,K3_makro,resesyon + stagflasyon + durgunluk,False,False,,0.855
-rezerv,K3_makro,merkez bankası rezervleri + net rezerv + cari açık,False,False,,0.942
-altin_fiyatlari,K4_guvenli_liman,altın fiyatları + gram altın + çeyrek altın,True,True,-0.151,0.0
-altin_ne_olur,K4_guvenli_liman,altın ne olur + altın alınır mı + altın yükselir mi,False,True,0.231,0.011
-borsa_neden_dusuyor,K4_guvenli_liman,borsa neden düşüyor + borsa çöktü + borsa çakıldı,False,False,,0.915
-devre_kesici,K4_guvenli_liman,devre kesici + borsa devre kesici,False,False,,0.915
-dolar_ne_olur,K4_guvenli_liman,dolar ne olur + dolar kaç olur + dolar yükselir mi + dolar düşer mi,False,True,0.629,0.101
-dolar_rekor,K4_guvenli_liman,dolar rekor + dolar uçtu + dolar fırladı,False,False,,0.978
-doviz_bozdur,K4_guvenli_liman,döviz bozdurmak + altın bozdurmak + dolar bozdur,False,False,,0.953
-euro_ne_olur,K4_guvenli_liman,euro ne olur + euro yükselir mi,False,False,,0.882
-hisse_sat,K4_guvenli_liman,hisse sat + zarar kes + stop loss,False,False,,0.789
-kkm,K4_guvenli_liman,kur korumalı mevduat + kkm,False,False,,0.877
-mevduat_faizi,K4_guvenli_liman,mevduat faizi + en yüksek mevduat faizi + vadeli mevduat,False,True,0.987,0.0
-para_piyasasi_fonu,K4_guvenli_liman,para piyasası fonu + likit fon + fon getirileri,False,True,-0.437,0.058
-asgari_ucret,K5_gecim,asgari ücret + asgari ücret zammı + asgari ücret ne kadar,False,True,1.504,0.0
-emekli_maasi,K5_gecim,emekli maaşı + emekli zammı + emekli maaşı ne kadar,False,True,1.731,0.0
-enerji_zammi,K5_gecim,elektrik zammı + doğalgaz zammı + benzin zammı,False,False,,0.855
-fatura,K5_gecim,faturayı ödeyemiyorum + fatura yapılandırma + elektrik borcu,False,False,,0.951
-gecinemiyorum,K5_gecim,geçinemiyorum + geçim sıkıntısı + maaş yetmiyor,False,False,,0.986
-gida,K5_gecim,et fiyatları + gıda fiyatları + ekmek zammı,False,True,0.011,0.014
-kira_zam,K5_gecim,kira zam oranı + kira artış oranı + kira zammı hesaplama,False,True,-0.398,0.0
-pahalilik,K5_gecim,pahalılık + market fiyatları + fiyatlar neden artıyor,False,True,-0.117,0.011
-sosyal_yardim,K5_gecim,sosyal yardım başvurusu + sosyal yardım + aile destek programı,False,True,-0.091,0.008
-zam,K5_gecim,zam + zam geldi + zam oranı,False,True,0.077,0.0
+ek_is,K1_istihdam,ek iş + evden ek iş + ek gelir,False,True,0.215,0.005
+is_ilanlari,K1_istihdam,iş ilanları + iş arıyorum,True,True,1.874,0.0
+iskur,K1_istihdam,işkur + işkur işsizlik + iş kur başvuru,False,True,2.71,0.0
+issizlik_maasi,K1_istihdam,işsizlik maaşı + işsizlik ödeneği + işsizlik maaşı başvurusu,False,True,1.128,0.0
+isten_cikarma,K1_istihdam,işten çıkarma + işten çıkarıldım + işten atıldım,False,True,1.312,0.093
+kidem_tazminati,K1_istihdam,kıdem tazminatı + kıdem tazminatı hesaplama,False,True,0.809,0.0
+maas_odenmedi,K1_istihdam,maaş ödenmedi + maaşımı alamıyorum + maaş alacağı,False,False,,0.8
+ucretsiz_izin,K1_istihdam,ücretsiz izin + kısa çalışma ödeneği,False,True,1.077,0.047
+borc_kapatma,K2_borc,borç kapatma kredisi + borç transferi kredisi,False,False,,0.353
+findeks,K2_borc,findeks + kredi notu sorgulama + kara liste,False,True,-0.146,0.0
+icra,K2_borc,icra takibi + icra + haciz,False,True,0.314,0.0
+iflas,K2_borc,iflas + iflas etti + iflas eden firmalar,False,True,1.115,0.0
+ihtiyac_kredisi,K2_borc,ihtiyaç kredisi + ihtiyaç kredisi faiz oranları + en uygun ihtiyaç kredisi,False,True,1.249,0.0
+karsiliksiz_cek,K2_borc,karşılıksız çek + senet protesto,False,False,,0.375
+konkordato,K2_borc,konkordato + konkordato ilan eden firmalar,False,True,0.548,0.005
+kredi_karti_asgari,K2_borc,kredi kartı asgari ödeme + asgari ödeme tutarı + kredi kartı borcu,False,True,1.91,0.003
+kredi_yapilandirma,K2_borc,kredi yapılandırma + borç yapılandırma + kredi kartı yapılandırma,False,True,1.695,0.003
+varlik_yonetim,K2_borc,varlık yönetim şirketi + borç affı,False,False,,0.644
+devaluasyon,K3_makro,devalüasyon + kur şoku,False,False,,0.482
+ekonomik_kriz,K3_makro,ekonomik kriz + kriz geliyor mu + ekonomi çöküyor,False,False,,0.764
+enflasyon,K3_makro,enflasyon + enflasyon oranı + enflasyon ne kadar,False,True,1.433,0.0
+faiz_karari,K3_makro,faiz kararı + merkez bankası faiz kararı + ppk,False,True,0.925,0.003
+kredi_notu,K3_makro,kredi notu + fitch türkiye + moody's türkiye,False,True,-0.041,0.011
+moratoryum,K3_makro,moratoryum + imf + imf anlaşması,False,True,-0.4,0.03
+resesyon,K3_makro,resesyon + stagflasyon + durgunluk,False,False,,0.586
+rezerv,K3_makro,merkez bankası rezervleri + net rezerv + cari açık,False,False,,0.701
+altin_fiyatlari,K4_guvenli_liman,altın fiyatları + gram altın + çeyrek altın,True,True,-0.207,0.0
+altin_ne_olur,K4_guvenli_liman,altın ne olur + altın alınır mı + altın yükselir mi,False,True,0.242,0.003
+borsa_neden_dusuyor,K4_guvenli_liman,borsa neden düşüyor + borsa çöktü + borsa çakıldı,False,False,,0.748
+devre_kesici,K4_guvenli_liman,devre kesici + borsa devre kesici,False,False,,0.636
+dolar_ne_olur,K4_guvenli_liman,dolar ne olur + dolar kaç olur + dolar yükselir mi + dolar düşer mi,False,True,0.432,0.027
+dolar_rekor,K4_guvenli_liman,dolar rekor + dolar uçtu + dolar fırladı,False,False,,0.975
+doviz_bozdur,K4_guvenli_liman,döviz bozdurmak + altın bozdurmak + dolar bozdur,False,False,,0.753
+euro_ne_olur,K4_guvenli_liman,euro ne olur + euro yükselir mi,False,False,,0.474
+hisse_sat,K4_guvenli_liman,hisse sat + zarar kes + stop loss,False,False,,0.436
+kkm,K4_guvenli_liman,kur korumalı mevduat + kkm,False,False,,0.534
+mevduat_faizi,K4_guvenli_liman,mevduat faizi + en yüksek mevduat faizi + vadeli mevduat,False,True,0.875,0.0
+para_piyasasi_fonu,K4_guvenli_liman,para piyasası fonu + likit fon + fon getirileri,False,True,-0.455,0.016
+asgari_ucret,K5_gecim,asgari ücret + asgari ücret zammı + asgari ücret ne kadar,False,True,1.41,0.0
+emekli_maasi,K5_gecim,emekli maaşı + emekli zammı + emekli maaşı ne kadar,False,True,1.706,0.0
+enerji_zammi,K5_gecim,elektrik zammı + doğalgaz zammı + benzin zammı,False,False,,0.652
+fatura,K5_gecim,faturayı ödeyemiyorum + fatura yapılandırma + elektrik borcu,False,False,,0.63
+gecinemiyorum,K5_gecim,geçinemiyorum + geçim sıkıntısı + maaş yetmiyor,False,False,,0.926
+gida,K5_gecim,et fiyatları + gıda fiyatları + ekmek zammı,False,True,-0.051,0.005
+kira_zam,K5_gecim,kira zam oranı + kira artış oranı + kira zammı hesaplama,False,True,-0.403,0.0
+pahalilik,K5_gecim,pahalılık + market fiyatları + fiyatlar neden artıyor,False,True,-0.257,0.003
+sosyal_yardim,K5_gecim,sosyal yardım başvurusu + sosyal yardım + aile destek programı,False,True,-0.11,0.005
+zam,K5_gecim,zam + zam geldi + zam oranı,False,True,0.056,0.0
 borsa_rekor,K6_risk_istahi,borsa rekor + bist 100 rekor + borsa yükseliyor,False,False,,0.723
-borsaya_giris,K6_risk_istahi,borsaya nasıl girilir + yatırım hesabı açmak + borsa hesabı,False,False,,0.948
-halka_arz,K6_risk_istahi,halka arz + halka arz takvimi + yeni halka arz,False,True,-1.242,0.0
-hisse_onerisi,K6_risk_istahi,hisse önerisi + hangi hisse alınır + alınacak hisseler,False,False,,0.956
-kaldirac,K6_risk_istahi,kaldıraçlı işlem + viop + forex,False,True,-0.072,0.0
-kripto,K6_risk_istahi,bitcoin + kripto para + bitcoin al,True,True,-0.563,0.0
-tavan_hisse,K6_risk_istahi,tavan hisse + tavan yapan hisseler,False,False,,0.893
-temettu,K6_risk_istahi,temettü + temettü veren hisseler + temettü takvimi,False,True,0.442,0.0
-erken_secim,K7_politika_belirsizlik,erken seçim + seçim anketi + seçim ne zaman,False,True,0.018,0.003
-kabine,K7_politika_belirsizlik,kabine değişikliği + bakan istifa + bakan görevden alındı,False,False,,0.827
-mb_baskani,K7_politika_belirsizlik,merkez bankası başkanı + merkez bankası başkanı görevden,False,False,,0.907
-ohal,K7_politika_belirsizlik,ohal + sıkıyönetim + sokağa çıkma yasağı,False,False,,0.745
-protesto,K7_politika_belirsizlik,protesto + miting + gösteri,False,True,-0.155,0.008
-savas,K7_politika_belirsizlik,savaş + sınır ötesi operasyon + seferberlik,False,True,-0.338,0.0
-yaptirim,K7_politika_belirsizlik,yaptırım + ambargo + abd yaptırım,False,False,,0.507
+borsaya_giris,K6_risk_istahi,borsaya nasıl girilir + yatırım hesabı açmak + borsa hesabı,False,False,,0.712
+halka_arz,K6_risk_istahi,halka arz + halka arz takvimi + yeni halka arz,False,True,-1.293,0.0
+hisse_onerisi,K6_risk_istahi,hisse önerisi + hangi hisse alınır + alınacak hisseler,False,False,,0.745
+kaldirac,K6_risk_istahi,kaldıraçlı işlem + viop + forex,False,True,-0.067,0.0
+kripto,K6_risk_istahi,bitcoin + kripto para + bitcoin al,True,True,-0.558,0.0
+tavan_hisse,K6_risk_istahi,tavan hisse + tavan yapan hisseler,False,False,,0.619
+temettu,K6_risk_istahi,temettü + temettü veren hisseler + temettü takvimi,False,True,0.392,0.0
+erken_secim,K7_politika_belirsizlik,erken seçim + seçim anketi + seçim ne zaman,False,True,0.063,0.0
+kabine,K7_politika_belirsizlik,kabine değişikliği + bakan istifa + bakan görevden alındı,False,False,,0.578
+mb_baskani,K7_politika_belirsizlik,merkez bankası başkanı + merkez bankası başkanı görevden,False,False,,0.682
+ohal,K7_politika_belirsizlik,ohal + sıkıyönetim + sokağa çıkma yasağı,False,False,,0.408
+protesto,K7_politika_belirsizlik,protesto + miting + gösteri,False,True,-0.189,0.0
+savas,K7_politika_belirsizlik,savaş + sınır ötesi operasyon + seferberlik,False,True,-0.51,0.0
+yaptirim,K7_politika_belirsizlik,yaptırım + ambargo + abd yaptırım,False,False,,0.208

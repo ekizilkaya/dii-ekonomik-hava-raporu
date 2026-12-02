@@ -6,7 +6,7 @@
 <title>DII Ekonomik Hava Tahmin Raporu</title>
 <meta name="description" content="Google Trends aramaları ve TEFAS fon akımlarıyla Türkiye'de toplumun ekonomi algısını günlük takip eden, resmi göstergeleri açıklanmadan önce tahmin eden ve tahmin başarısını açıkça raporlayan panel.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='13' r='6' fill='%23fab219'/%3E%3Cpath d='M9 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z' fill='%232a78d6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=0.2.2">
+<link rel="stylesheet" href="assets/style.css?v=0.3.0">
 </head>
 <body>
 <header class="top">
@@ -78,8 +78,8 @@
 
   <section class="block" aria-labelledby="h-nowcast">
     <h2 id="h-nowcast">Resmi göstergeler açıklanmadan önce</h2>
-    <p class="lead">Henüz açıklanmamış resmi veriler için güncel tahminler; veri açıklandığında ise yeni ayın penceresi dolana kadar gerçekleşen son resmi değer ile açıklanmadan önceki arşivlenmiş tahminimizin karşılaştırması gösterilir.
-      Model, arama eğilimlerindeki aylık değişimi kullanır ve her ay yalnızca o tarihe kadarki verilerle yeniden eğitilir. Arama verisinin ek fayda sağladığı kanıtlanmamışsa, geçmiş testlerde daha isabetli çıkan referans modelin tahmini öne çıkarılır.</p>
+    <p class="lead">Henüz açıklanmamış aylık ve haftalık resmi veriler için güncel tahminler; veri açıklandığında ise yeni dönemin penceresi dolana kadar gerçekleşen son resmi değer ile açıklanmadan önceki arşivlenmiş tahminimizin karşılaştırması gösterilir.
+      Model (v0.3), seri yapısına uygun otoregresif/mevsimsel taban üzerine 7 doğrusal bağımsız arama kümesini kısmi ridge regresyonla ekler ve her dönem yalnızca geçmiş verilerle yeniden eğitilir. Arama verisinin ek fayda sağladığı kanıtlanmamışsa en isabetli referans model öne çıkarılır.</p>
     <p class="note" id="nc-summary" style="margin:0 0 14px"></p>
     <div class="legend" id="lg-nc"></div>
     <div class="grid two" id="nowcasts"></div>
@@ -87,16 +87,16 @@
 
   <section class="block" aria-labelledby="h-score">
     <h2 id="h-score">Tahmin karnesi: arama verisi ek fayda sağlıyor mu?</h2>
-    <p class="lead">Arama verili modelin geçmiş testlerdeki hata düzeyi (RMSE), son değeri koruyan rastgele yürüyüş ve AR(1) referans modelleriyle karşılaştırılır. Hata oranının 1'in altında olması modelin daha isabetli olduğunu gösterir.
-      İstatistiksel anlamlılık (p değeri), HLN düzeltmeli tek yönlü Diebold-Mariano testi ve sekiz gösterge için Holm düzeltmesiyle hesaplanır.</p>
+    <p class="lead">Arama verili kısmi ridge modelinin hata düzeyi (RMSE), her seri için üç referansla karşılaştırılır: rastgele yürüyüş (RW), AR(1) ve serinin yapısına uygun seviye/mevsimsel kıyas. Hata oranının 1'in altında olması modelin en iyi kıyastan daha isabetli olduğunu gösterir.
+      İstatistiksel anlamlılık (p değeri), HLN düzeltmeli tek yönlü Diebold-Mariano testi ve tüm hedefler için Holm düzeltmesiyle hesaplanır.</p>
     <div class="card">
-      <h3>Geçmiş örneklem dışı test karnesi</h3>
+      <h3>Geriye dönük değerlendirme karnesi (v0.3 tasarım dönemi)</h3>
       <div class="tablewrap" id="scorecard" style="max-height:none"></div>
       <p class="note" id="score-note"></p>
     </div>
     <div class="card" id="shadow-card" style="margin-top:14px">
       <h3>Gerçek zamanlı gölge dönem karnesi</h3>
-      <p class="sub" id="shadow-sub">Resmi veri açıklanmadan önce değiştirilemez biçimde arşivlenen son tahminler ile gerçekleşen resmi değerlerin karşılaştırması.</p>
+      <p class="sub" id="shadow-sub">Resmi veri açıklanmadan önce değiştirilemez biçimde arşivlenen son tahminler ile gerçekleşen resmi değerlerin karşılaştırması (v0.3 temiz sınama dönemi: Aralık 2026 ve sonrası aylık / 27 Kasım 2026 ve sonrası haftalık).</p>
       <div class="tablewrap" id="shadow-scorecard" style="max-height:none"></div>
       <p class="note" id="shadow-note"></p>
     </div>
@@ -135,19 +135,18 @@
     <h2 id="h-method">Yöntem ve sınırlamalar</h2>
     <div class="card">
       <h3>Ölçüm yöntemi</h3>
-      <p>Endeks, 7 konu kümesine ayrılmış 63 Google Trends sorgu grubuna dayanır. Her terim için log(1 + arama endeksi) alınarak önceki 365 günün medyanından sapması hesaplanır; ardından
-        haftanın günü, ay, resmi tatiller, Ramazan, TÜFE ve PPK açıklama günleri ile asgari ücret dönemi gibi takvim etkilerinden arındırılır ve son bir yılın medyan mutlak sapması (MAD) ile ölçeklenir.
-        Takvim katsayıları her ay yalnızca geçmiş verilerle yeniden hesaplanır; hiçbir aşamada gelecekteki veriler kullanılmaz. Son 365 günün %20'sinden fazlasında sıfır değeri alan
-        (düşük hacimli) terimler o gün endekse dahil edilmez. Henüz tamamlanmamış güne ait kısmi Google Trends verileri de kullanılmaz.</p>
+      <p>Endeks, 7 konu kümesine ayrılmış 63 Google Trends sorgu grubuna dayanır. Günlük çekilen örtüşen Google Trends pencereleri okuma zamanında ortak ölçeğe getirilerek çoklu örneklem ortalamasıyla birleştirilir (v0.3); böylece Google'ın örnekleme gürültüsü azaltılır.
+        Her terim için log(1 + arama endeksi) alınarak önceki 365 günün medyanından sapması hesaplanır; ardından haftanın günü, ay, resmi tatiller, Ramazan, TÜFE ve PPK açıklama günleri ile asgari ücret dönemi gibi takvim etkilerinden arındırılır ve son bir yılın medyan mutlak sapması (MAD) ile ölçeklenir.
+        Takvim katsayıları her ay yalnızca geçmiş verilerle yeniden hesaplanır; hiçbir aşamada gelecekteki veriler kullanılmaz. Son 365 günün %20'sinden fazlasında sıfır değeri alan (düşük hacimli) terimler o gün endekse dahil edilmez; tamamlanmamış güne ait kısmi veriler atılır.</p>
       <h3>Hava durumu ölçeği</h3>
       <p>Ekonomik hava durumu, korku endeksinin son 3 yıldaki yüzdelik dilimine göre belirlenir: 95 ve üzeri fırtına (kırmızı kod), 85–95 arası sağanak (turuncu kod), 70–85 arası bulutlu (sarı kod),
         30–70 arası parçalı bulutlu ve 30'un altı güneşli olarak sınıflandırılır. Bu tasarım sayesinde her durumun uzun vadede görülme sıklığı baştan dengelenmiştir (sırasıyla %5, %10, %15, %40 ve %30).
         Basınç değeri ise bir benzetmedir: 1013 hPa olağan seviyeyi temsil eder; korku endeksindeki her bir standart sapmalık artış basıncı 10 hPa düşürür.</p>
-      <h3>Tahmin modeli ve performans karnesi</h3>
-      <p>Resmi göstergelerdeki aylık değişim; bir önceki ayın değişimi (Δy<sub>m−1</sub>) ve arama verilerinin ayın 1'i ile kesim günü arasındaki ortalamasının aylık farkı kullanılarak ridge regresyonla tahmin edilir.
-        Referans olarak son değeri koruyan rastgele yürüyüş ve AR(1) modelleri alınır. Ocak 2023'ten itibaren model her ay yalnızca o tarihe kadarki verilerle yeniden eğitilerek test edilir. "Kanıtlanmış katkı" etiketi
-        için modelin her iki referans modelden de daha isabetli olması ve Holm düzeltmeli p değerinin 0,05'in altında kalması gerekir. %80 tahmin aralığı, geçmiş test hatalarının %10 ve %90 yüzdelik dilimlerinden oluşturulur.
-        Tüm modelleme ve değerlendirme kuralları ilk testler çalıştırılmadan önce sabitlenmiştir (ön kayıt v0.2, 14 Kasım 2026).</p>
+      <h3>Tahmin modeli ve performans karnesi (v0.3)</h3>
+      <p>v0.3 model ailesi 10 resmi göstergeyi (9 aylık, 1 haftalık) kapsar ve 7 doğrusal bağımsız arama kümesini (K1–K7) kullanır. Kısmi ridge regresyonunda serinin kendi otoregresif/mevsimsel tabanı cezasız bırakılır, yalnızca arama kümeleri cezalandırılır:
+        sınırlı güven endekslerinde (TGE) seviyede AR(1), enflasyon beklentilerinde birinci fark AR(1), mevsimsel aylık serilerde (TÜFE, konut satışları) SAR(1) (y<sub>m−1</sub>, y<sub>m−12</sub>), haftalık tüketici kredilerinde ise ay içi kredi kartı ödeme döngüsünü yakalayan haftalık mevsimsel AR(1) tabanı kullanılır.
+        Her hedef, rastgele yürüyüş ve iki zaman serisi kıyası olmak üzere üç referansla karşılaştırılır; "Kanıtlanmış katkı" için modelin en iyi kıyası geçmesi ve tüm hedefler arası Holm düzeltmeli p değerinin 0,05'in altında kalması gerekir.
+        v0.3 kuralları 2 Aralık 2026'da v0.2 sonuçları incelendikten sonra sabitlenmiştir; bu nedenle 2023–2026-11 geriye dönük bir karşılaştırmadır ve v0.3'ün temiz gerçek zamanlı sınaması Aralık 2026 (aylık) / 27 Kasım 2026 (haftalık) gölge döneminden itibaren yapılır.</p>
       <h3>Sınırlamalar</h3>
       <ul>
         <li>Google Trends geçmiş verileri 2026 yılında toplu olarak çekilmiştir; ilgili tarihlerde gerçek zamanlı çekilseydi değerler küçük farklılıklar gösterebilirdi (sözde gerçek zamanlı test).</li>
@@ -164,6 +163,6 @@
 <footer>
   <div class="wrap" id="foot">DII Ekonomik Hava Tahmin Raporu</div>
 </footer>
-<script src="assets/app.js?v=0.2.3"></script>
+<script src="assets/app.js?v=0.3.0"></script>
 </body>
 </html>
