@@ -6,7 +6,7 @@
 <title>DII Ekonomik Hava Tahmin Raporu</title>
 <meta name="description" content="Google Trends aramaları ve TEFAS fon akımlarıyla Türkiye'de toplumun ekonomi algısını günlük takip eden, resmi göstergeleri açıklanmadan önce tahmin eden ve tahmin başarısını açıkça raporlayan panel.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='13' r='6' fill='%23fab219'/%3E%3Cpath d='M9 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z' fill='%232a78d6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=0.2.1">
+<link rel="stylesheet" href="assets/style.css?v=0.2.2">
 </head>
 <body>
 <header class="top">
@@ -78,8 +78,8 @@
 
   <section class="block" aria-labelledby="h-nowcast">
     <h2 id="h-nowcast">Resmi göstergeler açıklanmadan önce</h2>
-    <p class="lead">Henüz açıklanmamış resmi veriler için güncel tahminler. Model, arama eğilimlerindeki aylık değişimi kullanır ve her ay yalnızca o tarihe kadarki verilerle yeniden eğitilir.
-      Kartlardaki etiketler, 2023'ten bu yana yapılan geçmiş testlerin (örneklem dışı) sonucunu gösterir. Arama verisinin ek fayda sağladığı kanıtlanmamışsa, testlerde daha isabetli çıkan referans modelin tahmini öne çıkarılır.</p>
+    <p class="lead">Henüz açıklanmamış resmi veriler için güncel tahminler; veri açıklandığında ise yeni ayın penceresi dolana kadar gerçekleşen son resmi değer ile açıklanmadan önceki arşivlenmiş tahminimizin karşılaştırması gösterilir.
+      Model, arama eğilimlerindeki aylık değişimi kullanır ve her ay yalnızca o tarihe kadarki verilerle yeniden eğitilir. Arama verisinin ek fayda sağladığı kanıtlanmamışsa, geçmiş testlerde daha isabetli çıkan referans modelin tahmini öne çıkarılır.</p>
     <p class="note" id="nc-summary" style="margin:0 0 14px"></p>
     <div class="legend" id="lg-nc"></div>
     <div class="grid two" id="nowcasts"></div>
@@ -89,8 +89,17 @@
     <h2 id="h-score">Tahmin karnesi: arama verisi ek fayda sağlıyor mu?</h2>
     <p class="lead">Arama verili modelin geçmiş testlerdeki hata düzeyi (RMSE), son değeri koruyan rastgele yürüyüş ve AR(1) referans modelleriyle karşılaştırılır. Hata oranının 1'in altında olması modelin daha isabetli olduğunu gösterir.
       İstatistiksel anlamlılık (p değeri), HLN düzeltmeli tek yönlü Diebold-Mariano testi ve sekiz gösterge için Holm düzeltmesiyle hesaplanır.</p>
-    <div class="card"><div class="tablewrap" id="scorecard" style="max-height:none"></div>
-      <p class="note" id="score-note"></p></div>
+    <div class="card">
+      <h3>Geçmiş örneklem dışı test karnesi</h3>
+      <div class="tablewrap" id="scorecard" style="max-height:none"></div>
+      <p class="note" id="score-note"></p>
+    </div>
+    <div class="card" id="shadow-card" style="margin-top:14px">
+      <h3>Gerçek zamanlı gölge dönem karnesi</h3>
+      <p class="sub" id="shadow-sub">Resmi veri açıklanmadan önce değiştirilemez biçimde arşivlenen son tahminler ile gerçekleşen resmi değerlerin karşılaştırması.</p>
+      <div class="tablewrap" id="shadow-scorecard" style="max-height:none"></div>
+      <p class="note" id="shadow-note"></p>
+    </div>
   </section>
 
   <section class="block" aria-labelledby="h-events">
@@ -155,6 +164,6 @@
 <footer>
   <div class="wrap" id="foot">DII Ekonomik Hava Tahmin Raporu</div>
 </footer>
-<script src="assets/app.js?v=0.2.2"></script>
+<script src="assets/app.js?v=0.2.3"></script>
 </body>
 </html>
