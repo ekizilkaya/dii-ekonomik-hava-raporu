@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T12:15:46.203457+00:00",
-  "as_of": "2026-12-04T12:15:46.203471+00:00",
+  "generated_at": "2026-12-04T22:51:38.507587+00:00",
+  "as_of": "2026-12-04T22:51:38.507599+00:00",
   "method_version": "v0.4",
   "stations": {
     "evds": {
@@ -1148,7 +1148,7 @@
           },
           {
             "feature": "h_aofm_diff",
-            "value": 0.0141
+            "value": 0.0142
           }
         ]
       },
@@ -1582,9 +1582,9 @@
         "expected_days": 7,
         "min_days": 3,
         "status": "ok",
-        "model": 0.11,
-        "model_lo": -0.919,
-        "model_hi": 0.88,
+        "model": 0.107,
+        "model_lo": -0.923,
+        "model_hi": 0.877,
         "ar1": 0.212,
         "ar1_lo": -1.297,
         "ar1_hi": 1.504,
@@ -1594,7 +1594,7 @@
         "alt": 0.692,
         "alt_lo": -0.328,
         "alt_hi": 1.546,
-        "delta_model": -1.885,
+        "delta_model": -1.888,
         "delta_ar1": -1.783,
         "delta_alt": -1.303,
         "n_days": 6,
@@ -1602,7 +1602,7 @@
         "contributions": [
           {
             "feature": "h_aofm_diff",
-            "value": -0.3442
+            "value": -0.3477
           },
           {
             "feature": "l_K2_borc",
@@ -1629,7 +1629,7 @@
         "hard_contributions": [
           {
             "feature": "h_aofm_diff",
-            "value": -0.0161
+            "value": -0.0162
           },
           {
             "feature": "h_kart_toplam_pct",
@@ -2070,16 +2070,16 @@
         "month": "2026-12-04",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-03T17:37:59Z",
-        "last_issued_at": "2026-12-04T12:15:57Z",
-        "n_vintages": 3,
+        "last_issued_at": "2026-12-04T22:51:56Z",
+        "n_vintages": 4,
         "n_days": 6,
         "expected_days": 7,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "weekly_seasonal",
-        "model": 0.11,
-        "model_lo": -0.919,
-        "model_hi": 0.88,
+        "model": 0.107,
+        "model_lo": -0.923,
+        "model_hi": 0.877,
         "hard": 0.676,
         "ar1": 0.212,
         "rw": 1.995,
@@ -2095,8 +2095,8 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-04T12:15:57Z",
-        "last_issued_at": "2026-12-04T12:15:57Z",
-        "n_vintages": 1,
+        "last_issued_at": "2026-12-04T22:51:56Z",
+        "n_vintages": 2,
         "n_days": 3,
         "expected_days": 10,
         "label": "yok",
@@ -2120,8 +2120,8 @@
         "month": "2026-11",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-02T20:32:10Z",
-        "last_issued_at": "2026-12-04T12:15:57Z",
-        "n_vintages": 7,
+        "last_issued_at": "2026-12-04T22:51:56Z",
+        "n_vintages": 8,
         "n_days": 30,
         "expected_days": 30,
         "label": "yok",
