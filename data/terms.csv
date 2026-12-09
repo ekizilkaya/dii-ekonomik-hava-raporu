@@ -1,55 +1,55 @@
 id,cluster,query,attention,eligible,z7,zero_share_365
-emlak_arama,I1_konut_niyeti,sahibinden satılık + hepsiemlak + emlakjet,False,True,-1.244,0.0
-kiralik_daire,I1_konut_niyeti,kiralık daire + kiralık ev,False,True,0.891,0.0
-konut_kredisi,I1_konut_niyeti,konut kredisi + konut kredisi hesaplama + ev kredisi,False,True,-0.016,0.0
-satilik_daire,I1_konut_niyeti,satılık daire + satılık ev,False,True,-0.323,0.0
-tapu_harci,I1_konut_niyeti,tapu harcı + tapu randevu + webtapu,False,True,-0.632,0.0
-ek_hesap_kmh,I2_kredi_likidite,ek hesap + kmh + kredili mevduat,False,True,0.741,0.0
-kredi_hesaplama,I2_kredi_likidite,kredi hesaplama + kredi faiz oranları + hangikredi,False,True,0.347,0.0
-nakit_avans,I2_kredi_likidite,nakit avans + taksitli nakit avans,False,True,0.536,0.003
-tasit_kredisi,I2_kredi_likidite,taşıt kredisi + araç kredisi + ikinci el araç kredisi,False,True,0.769,0.0
-uyap_icra,I2_kredi_likidite,uyap + uyap vatandaş + icra dosyası,False,True,-0.468,0.0
-araba_fiyatlari,I3_harcama_guveni,sıfır araba fiyatları + araba fiyatları + sahibinden araba,False,True,-0.513,0.0
-beyaz_esya,I3_harcama_guveni,buzdolabı fiyatları + çamaşır makinesi + beyaz eşya,False,True,-0.399,0.0
-tatil_ucak,I3_harcama_guveni,uçak bileti + otel fiyatları + erken rezervasyon,False,True,-0.251,0.0
-akaryakit_fiyat,I4_butce_istihdam,benzin fiyatları + motorin fiyatları + akaryakıt fiyatları,False,True,-1.103,0.0
-aktuel_indirim,I4_butce_istihdam,bim aktüel + a101 aktüel + şok aktüel,False,True,0.2,0.0
-ihbar_cikis,I4_butce_istihdam,ihbar tazminatı + işten çıkış kodları + sgk hizmet dökümü,False,True,1.669,0.008
-ikinci_el_pazar,I4_butce_istihdam,letgo + dolap + ikinci el,False,True,-0.071,0.0
-kariyer_cv,I4_butce_istihdam,kariyer net + cv örneği + iş başvurusu,False,True,2.237,0.0
-ek_is,K1_istihdam,ek iş + evden ek iş + ek gelir,False,True,0.418,0.003
-is_ilanlari,K1_istihdam,iş ilanları + iş arıyorum,True,True,2.409,0.0
-iskur,K1_istihdam,işkur + işkur işsizlik + iş kur başvuru,False,True,2.765,0.0
-issizlik_maasi,K1_istihdam,işsizlik maaşı + işsizlik ödeneği + işsizlik maaşı başvurusu,False,True,1.365,0.0
-isten_cikarma,K1_istihdam,işten çıkarma + işten çıkarıldım + işten atıldım,False,True,1.891,0.085
-kidem_tazminati,K1_istihdam,kıdem tazminatı + kıdem tazminatı hesaplama,False,True,0.501,0.0
-ucretsiz_izin,K1_istihdam,ücretsiz izin + kısa çalışma ödeneği,False,True,0.889,0.041
-findeks,K2_borc,findeks + kredi notu sorgulama + kara liste,False,True,-0.171,0.0
-icra,K2_borc,icra takibi + icra + haciz,False,True,0.611,0.0
-iflas,K2_borc,iflas + iflas etti + iflas eden firmalar,False,True,2.901,0.0
-ihtiyac_kredisi,K2_borc,ihtiyaç kredisi + ihtiyaç kredisi faiz oranları + en uygun ihtiyaç kredisi,False,True,1.373,0.0
-konkordato,K2_borc,konkordato + konkordato ilan eden firmalar,False,True,0.516,0.005
-kredi_karti_asgari,K2_borc,kredi kartı asgari ödeme + asgari ödeme tutarı + kredi kartı borcu,False,True,1.455,0.003
-kredi_yapilandirma,K2_borc,kredi yapılandırma + borç yapılandırma + kredi kartı yapılandırma,False,True,2.184,0.0
-enflasyon,K3_makro,enflasyon + enflasyon oranı + enflasyon ne kadar,False,True,1.758,0.0
-faiz_karari,K3_makro,faiz kararı + merkez bankası faiz kararı + ppk,False,True,0.14,0.003
-kredi_notu,K3_makro,kredi notu + fitch türkiye + moody's türkiye,False,True,0.011,0.011
-altin_fiyatlari,K4_guvenli_liman,altın fiyatları + gram altın + çeyrek altın,True,True,-0.22,0.0
-altin_ne_olur,K4_guvenli_liman,altın ne olur + altın alınır mı + altın yükselir mi,False,True,0.099,0.003
-dolar_ne_olur,K4_guvenli_liman,dolar ne olur + dolar kaç olur + dolar yükselir mi + dolar düşer mi,False,True,0.481,0.027
-mevduat_faizi,K4_guvenli_liman,mevduat faizi + en yüksek mevduat faizi + vadeli mevduat,False,True,0.789,0.0
-para_piyasasi_fonu,K4_guvenli_liman,para piyasası fonu + likit fon + fon getirileri,False,True,-0.836,0.016
-asgari_ucret,K5_gecim,asgari ücret + asgari ücret zammı + asgari ücret ne kadar,False,True,-1.678,0.0
-emekli_maasi,K5_gecim,emekli maaşı + emekli zammı + emekli maaşı ne kadar,False,True,2.277,0.0
-gida,K5_gecim,et fiyatları + gıda fiyatları + ekmek zammı,False,True,0.213,0.005
-kira_zam,K5_gecim,kira zam oranı + kira artış oranı + kira zammı hesaplama,False,True,0.662,0.0
-pahalilik,K5_gecim,pahalılık + market fiyatları + fiyatlar neden artıyor,False,True,-0.267,0.003
-sosyal_yardim,K5_gecim,sosyal yardım başvurusu + sosyal yardım + aile destek programı,False,True,-0.376,0.005
-zam,K5_gecim,zam + zam geldi + zam oranı,False,True,-0.678,0.0
+emlak_arama,I1_konut_niyeti,sahibinden satılık + hepsiemlak + emlakjet,False,True,-1.433,0.0
+kiralik_daire,I1_konut_niyeti,kiralık daire + kiralık ev,False,True,0.854,0.0
+konut_kredisi,I1_konut_niyeti,konut kredisi + konut kredisi hesaplama + ev kredisi,False,True,-0.064,0.0
+satilik_daire,I1_konut_niyeti,satılık daire + satılık ev,False,True,-0.403,0.0
+tapu_harci,I1_konut_niyeti,tapu harcı + tapu randevu + webtapu,False,True,-0.862,0.0
+ek_hesap_kmh,I2_kredi_likidite,ek hesap + kmh + kredili mevduat,False,True,0.272,0.0
+kredi_hesaplama,I2_kredi_likidite,kredi hesaplama + kredi faiz oranları + hangikredi,False,True,0.205,0.0
+nakit_avans,I2_kredi_likidite,nakit avans + taksitli nakit avans,False,True,0.422,0.0
+tasit_kredisi,I2_kredi_likidite,taşıt kredisi + araç kredisi + ikinci el araç kredisi,False,True,0.621,0.0
+uyap_icra,I2_kredi_likidite,uyap + uyap vatandaş + icra dosyası,False,True,-0.76,0.0
+araba_fiyatlari,I3_harcama_guveni,sıfır araba fiyatları + araba fiyatları + sahibinden araba,False,True,-0.594,0.0
+beyaz_esya,I3_harcama_guveni,buzdolabı fiyatları + çamaşır makinesi + beyaz eşya,False,True,-0.521,0.0
+tatil_ucak,I3_harcama_guveni,uçak bileti + otel fiyatları + erken rezervasyon,False,True,-0.455,0.0
+akaryakit_fiyat,I4_butce_istihdam,benzin fiyatları + motorin fiyatları + akaryakıt fiyatları,False,True,-1.02,0.0
+aktuel_indirim,I4_butce_istihdam,bim aktüel + a101 aktüel + şok aktüel,False,True,0.229,0.0
+ihbar_cikis,I4_butce_istihdam,ihbar tazminatı + işten çıkış kodları + sgk hizmet dökümü,False,True,1.611,0.008
+ikinci_el_pazar,I4_butce_istihdam,letgo + dolap + ikinci el,False,True,-0.08,0.0
+kariyer_cv,I4_butce_istihdam,kariyer net + cv örneği + iş başvurusu,False,True,2.091,0.0
+ek_is,K1_istihdam,ek iş + evden ek iş + ek gelir,False,True,0.297,0.003
+is_ilanlari,K1_istihdam,iş ilanları + iş arıyorum,True,True,2.219,0.0
+iskur,K1_istihdam,işkur + işkur işsizlik + iş kur başvuru,False,True,2.47,0.0
+issizlik_maasi,K1_istihdam,işsizlik maaşı + işsizlik ödeneği + işsizlik maaşı başvurusu,False,True,1.123,0.0
+isten_cikarma,K1_istihdam,işten çıkarma + işten çıkarıldım + işten atıldım,False,True,1.826,0.085
+kidem_tazminati,K1_istihdam,kıdem tazminatı + kıdem tazminatı hesaplama,False,True,0.193,0.0
+ucretsiz_izin,K1_istihdam,ücretsiz izin + kısa çalışma ödeneği,False,True,0.827,0.041
+findeks,K2_borc,findeks + kredi notu sorgulama + kara liste,False,True,-0.26,0.0
+icra,K2_borc,icra takibi + icra + haciz,False,True,0.558,0.0
+iflas,K2_borc,iflas + iflas etti + iflas eden firmalar,False,True,2.175,0.0
+ihtiyac_kredisi,K2_borc,ihtiyaç kredisi + ihtiyaç kredisi faiz oranları + en uygun ihtiyaç kredisi,False,True,1.321,0.0
+konkordato,K2_borc,konkordato + konkordato ilan eden firmalar,False,True,0.339,0.005
+kredi_karti_asgari,K2_borc,kredi kartı asgari ödeme + asgari ödeme tutarı + kredi kartı borcu,False,True,1.346,0.003
+kredi_yapilandirma,K2_borc,kredi yapılandırma + borç yapılandırma + kredi kartı yapılandırma,False,True,2.024,0.0
+enflasyon,K3_makro,enflasyon + enflasyon oranı + enflasyon ne kadar,False,True,1.432,0.0
+faiz_karari,K3_makro,faiz kararı + merkez bankası faiz kararı + ppk,False,True,0.571,0.003
+kredi_notu,K3_makro,kredi notu + fitch türkiye + moody's türkiye,False,True,-0.011,0.011
+altin_fiyatlari,K4_guvenli_liman,altın fiyatları + gram altın + çeyrek altın,True,True,-0.261,0.0
+altin_ne_olur,K4_guvenli_liman,altın ne olur + altın alınır mı + altın yükselir mi,False,True,0.125,0.003
+dolar_ne_olur,K4_guvenli_liman,dolar ne olur + dolar kaç olur + dolar yükselir mi + dolar düşer mi,False,True,0.483,0.027
+mevduat_faizi,K4_guvenli_liman,mevduat faizi + en yüksek mevduat faizi + vadeli mevduat,False,True,0.496,0.0
+para_piyasasi_fonu,K4_guvenli_liman,para piyasası fonu + likit fon + fon getirileri,False,True,-0.993,0.016
+asgari_ucret,K5_gecim,asgari ücret + asgari ücret zammı + asgari ücret ne kadar,False,True,-1.464,0.0
+emekli_maasi,K5_gecim,emekli maaşı + emekli zammı + emekli maaşı ne kadar,False,True,2.571,0.0
+gida,K5_gecim,et fiyatları + gıda fiyatları + ekmek zammı,False,True,0.148,0.005
+kira_zam,K5_gecim,kira zam oranı + kira artış oranı + kira zammı hesaplama,False,True,0.609,0.0
+pahalilik,K5_gecim,pahalılık + market fiyatları + fiyatlar neden artıyor,False,True,-0.325,0.003
+sosyal_yardim,K5_gecim,sosyal yardım başvurusu + sosyal yardım + aile destek programı,False,True,-0.436,0.005
+zam,K5_gecim,zam + zam geldi + zam oranı,False,True,-0.651,0.0
 halka_arz,K6_risk_istahi,halka arz + halka arz takvimi + yeni halka arz,False,True,-1.329,0.0
-kaldirac,K6_risk_istahi,kaldıraçlı işlem + viop + forex,False,True,-1.229,0.0
-kripto,K6_risk_istahi,bitcoin + kripto para + bitcoin al,True,True,2.485,0.0
-temettu,K6_risk_istahi,temettü + temettü veren hisseler + temettü takvimi,False,True,-0.7,0.0
-erken_secim,K7_politika_belirsizlik,erken seçim + seçim anketi + seçim ne zaman,False,True,0.04,0.0
-protesto,K7_politika_belirsizlik,protesto + miting + gösteri,False,True,-0.421,0.0
-savas,K7_politika_belirsizlik,savaş + sınır ötesi operasyon + seferberlik,False,True,-0.279,0.0
+kaldirac,K6_risk_istahi,kaldıraçlı işlem + viop + forex,False,True,-1.322,0.0
+kripto,K6_risk_istahi,bitcoin + kripto para + bitcoin al,True,True,2.792,0.0
+temettu,K6_risk_istahi,temettü + temettü veren hisseler + temettü takvimi,False,True,-0.738,0.0
+erken_secim,K7_politika_belirsizlik,erken seçim + seçim anketi + seçim ne zaman,False,True,-0.02,0.0
+protesto,K7_politika_belirsizlik,protesto + miting + gösteri,False,True,-0.439,0.0
+savas,K7_politika_belirsizlik,savaş + sınır ötesi operasyon + seferberlik,False,True,-0.322,0.0
