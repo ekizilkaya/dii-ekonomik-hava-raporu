@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-10T06:00:36.342917+00:00",
-  "as_of": "2026-12-10T06:00:36.342931+00:00",
+  "generated_at": "2026-12-10T12:13:48.299929+00:00",
+  "as_of": "2026-12-10T12:13:48.299942+00:00",
   "method_version": "v0.4",
   "stations": {
     "evds": {
       "ok": true,
       "detail": {
-        "rows": 2188,
+        "rows": 2191,
         "targets": 12,
         "expected": 12,
         "indicators": 10,
@@ -26,27 +26,27 @@
   },
   "data_window": {
     "trends_start": "2016-01-01",
-    "trends_end": "2026-12-08",
+    "trends_end": "2026-12-09",
     "signal_start": "2018-11-02",
     "indicators_start": "2014-01-02",
     "indicators_end": "2026-12-10",
     "indicators_count": 10
   },
   "headline": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "durum": "sağanak",
     "ikon": "rain",
     "uyari_kodu": "turuncu",
-    "korku": 0.59,
-    "korku_pct": 93.2,
-    "korku_z": 1.64,
-    "basinc_hpa": 996.6,
-    "risk_istahi": -1.13,
-    "belirsizlik": -0.26,
+    "korku": 0.605,
+    "korku_pct": 93.8,
+    "korku_z": 1.69,
+    "basinc_hpa": 996.1,
+    "risk_istahi": -1.111,
+    "belirsizlik": -0.286,
     "bulutluluk_pct": 33.0,
     "n_terms": 26,
-    "korku_7g_once": 0.759,
-    "korku_pct_30g_once": 95.4
+    "korku_7g_once": 0.743,
+    "korku_pct_30g_once": 95.0
   },
   "state_base_rates": {
     "design": {
@@ -69,67 +69,67 @@
       "id": "K1_istihdam",
       "name": "İstihdam ve gelir kaybı",
       "polarity": "fear",
-      "value": 1.123
+      "value": 0.953
     },
     {
       "id": "K2_borc",
       "name": "Borç, icra ve iflas baskısı",
       "polarity": "fear",
-      "value": 1.072
+      "value": 0.909
     },
     {
       "id": "K3_makro",
       "name": "Makroekonomik kriz algısı",
       "polarity": "fear",
-      "value": 0.664
+      "value": 0.82
     },
     {
       "id": "K4_guvenli_liman",
       "name": "Güvenli liman ve panik",
       "polarity": "fear",
-      "value": 0.028
+      "value": 0.187
     },
     {
       "id": "K5_gecim",
       "name": "Geçim sıkıntısı",
       "polarity": "fear",
-      "value": 0.064
+      "value": 0.155
     },
     {
       "id": "K6_risk_istahi",
       "name": "Risk iştahı ve iyimserlik",
       "polarity": "greed",
-      "value": -1.13
+      "value": -1.111
     },
     {
       "id": "K7_politika_belirsizlik",
       "name": "Politika belirsizliği",
       "polarity": "uncertainty",
-      "value": -0.26
+      "value": -0.286
     },
     {
       "id": "I1_konut_niyeti",
       "name": "Konut alım ve finansman niyeti",
       "polarity": "intent",
-      "value": -0.382
+      "value": -0.535
     },
     {
       "id": "I2_kredi_likidite",
       "name": "Kredi talebi ve nakit sıkışıklığı",
       "polarity": "intent",
-      "value": 0.152
+      "value": 0.014
     },
     {
       "id": "I3_harcama_guveni",
       "name": "Büyük harcama ve tüketim güveni",
       "polarity": "intent",
-      "value": -0.523
+      "value": -0.628
     },
     {
       "id": "I4_butce_istihdam",
       "name": "Bütçe kısma ve aktif iş arama",
       "polarity": "intent",
-      "value": 0.566
+      "value": 0.542
     }
   ],
   "quality": {
@@ -139,25 +139,25 @@
     "rule": "önceki 365 günde sıfır payı > %20 olan terim o gün dışarıda"
   },
   "tefas": {
-    "last_date": "2026-12-09",
-    "riskten_kacis": -0.01,
-    "riskten_kacis_date": "2026-12-09",
+    "last_date": "2026-12-10",
+    "riskten_kacis": -0.03,
+    "riskten_kacis_date": "2026-12-10",
     "validity": {
       "n_weeks": 48,
-      "spearman": 0.233,
+      "spearman": 0.228,
       "start": "2026-01-16",
       "end": "2026-12-11"
     },
     "akim20_last": {
-      "para_piyasasi": -88.67,
-      "hisse": 0.31,
-      "doviz_eurobond": -18.83,
-      "altin_kiymetli": -8.92,
-      "serbest": -176.22,
-      "borclanma": -18.49,
-      "degisken_karma": -4.05,
-      "katilim": 0.52,
-      "fon_sepeti": -1.64
+      "para_piyasasi": -107.87,
+      "hisse": 0.98,
+      "doviz_eurobond": -16.06,
+      "altin_kiymetli": -7.63,
+      "serbest": -180.5,
+      "borclanma": -19.98,
+      "degisken_karma": -4.07,
+      "katilim": 0.67,
+      "fon_sepeti": -2.04
     }
   },
   "nowcasts": [
@@ -188,7 +188,7 @@
       "p_holm_search": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 2.9345,
+        "rmse_model": 2.9344,
         "rmse_ar1": 3.0587,
         "rmse_rw": 3.1363,
         "rmse_alt": 3.2305,
@@ -200,7 +200,7 @@
         "best_bench": "ar1",
         "dm_vs_ar1": {
           "stat": 1.215,
-          "p": 0.1153,
+          "p": 0.1152,
           "n": 47
         },
         "dm_vs_rw": {
@@ -215,7 +215,7 @@
         },
         "dm_vs_best": {
           "stat": 1.215,
-          "p": 0.1153,
+          "p": 0.1152,
           "n": 47
         },
         "hit_model": 0.574,
@@ -256,9 +256,9 @@
         "expected_days": 15,
         "min_days": 5,
         "status": "ok",
-        "model": 86.053,
-        "model_lo": 84.08,
-        "model_hi": 89.042,
+        "model": 86.051,
+        "model_lo": 84.079,
+        "model_hi": 89.04,
         "ar1": 86.029,
         "ar1_lo": 83.802,
         "ar1_hi": 89.156,
@@ -268,10 +268,10 @@
         "alt": 86.764,
         "alt_lo": 84.603,
         "alt_hi": 90.621,
-        "delta_model": -0.758,
+        "delta_model": -0.759,
         "delta_ar1": -0.782,
         "delta_alt": -0.047,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 3000,
         "contributions": [
           {
@@ -279,26 +279,26 @@
             "value": 0.0221
           },
           {
+            "feature": "h_kart_toplam_pct",
+            "value": -0.0085
+          },
+          {
             "feature": "l_K5_gecim",
-            "value": 0.0078
+            "value": 0.0076
           },
           {
             "feature": "l_I3_harcama_guveni",
-            "value": 0.0062
+            "value": 0.0069
           },
           {
-            "feature": "l_I4_butce_istihdam",
-            "value": -0.006
-          },
-          {
-            "feature": "h_kart_toplam_pct",
-            "value": -0.0058
+            "feature": "h_usdtry_pct",
+            "value": 0.0056
           }
         ],
-        "hard": 86.048,
-        "hard_lo": 84.152,
-        "hard_hi": 89.08,
-        "delta_hard": -0.763,
+        "hard": 86.045,
+        "hard_lo": 84.149,
+        "hard_hi": 89.077,
+        "delta_hard": -0.765,
         "alpha_hard": 3000,
         "hard_contributions": [
           {
@@ -307,7 +307,7 @@
           },
           {
             "feature": "h_kart_toplam_pct",
-            "value": -0.006
+            "value": -0.0087
           },
           {
             "feature": "h_usdtry_pct",
@@ -388,7 +388,7 @@
       "p_holm_search": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 4.5588,
+        "rmse_model": 4.5587,
         "rmse_ar1": 4.5394,
         "rmse_rw": 4.7667,
         "rmse_alt": 4.8665,
@@ -399,23 +399,23 @@
         "ratio_best": 1.004,
         "best_bench": "ar1",
         "dm_vs_ar1": {
-          "stat": -0.082,
-          "p": 0.5324,
+          "stat": -0.081,
+          "p": 0.5322,
           "n": 47
         },
         "dm_vs_rw": {
           "stat": 0.651,
-          "p": 0.2593,
+          "p": 0.2592,
           "n": 47
         },
         "dm_vs_alt": {
           "stat": 1.037,
-          "p": 0.1526,
+          "p": 0.1525,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -0.082,
-          "p": 0.5324,
+          "stat": -0.081,
+          "p": 0.5322,
           "n": 47
         },
         "hit_model": 0.511,
@@ -438,8 +438,8 @@
           "n": 47
         },
         "dm_vs_hard": {
-          "stat": 1.095,
-          "p": 0.1396,
+          "stat": 1.096,
+          "p": 0.1394,
           "n": 47
         },
         "hit_hard": 0.489,
@@ -456,9 +456,9 @@
         "expected_days": 15,
         "min_days": 5,
         "status": "ok",
-        "model": 83.406,
-        "model_lo": 80.211,
-        "model_hi": 88.776,
+        "model": 83.258,
+        "model_lo": 80.063,
+        "model_hi": 88.628,
         "ar1": 83.182,
         "ar1_lo": 79.376,
         "ar1_hi": 87.561,
@@ -468,37 +468,37 @@
         "alt": 84.256,
         "alt_lo": 80.181,
         "alt_hi": 89.357,
-        "delta_model": -0.726,
+        "delta_model": -0.874,
         "delta_ar1": -0.95,
         "delta_alt": 0.124,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 1,
         "contributions": [
           {
             "feature": "h_aofm_diff",
-            "value": -0.6115
+            "value": -0.6114
           },
           {
             "feature": "l_I3_harcama_guveni",
-            "value": 0.4784
+            "value": 0.5291
           },
           {
             "feature": "l_K7_politika_belirsizlik",
-            "value": -0.3907
+            "value": -0.4002
           },
           {
             "feature": "h_bist100_pct",
-            "value": 0.348
+            "value": 0.3478
           },
           {
-            "feature": "h_dth_4w_sum",
-            "value": 0.2254
+            "feature": "h_usdtry_pct",
+            "value": 0.2085
           }
         ],
-        "hard": 83.214,
-        "hard_lo": 79.639,
-        "hard_hi": 89.027,
-        "delta_hard": -0.918,
+        "hard": 83.205,
+        "hard_lo": 79.63,
+        "hard_hi": 89.018,
+        "delta_hard": -0.927,
         "alpha_hard": 3000,
         "hard_contributions": [
           {
@@ -510,12 +510,12 @@
             "value": -0.0231
           },
           {
-            "feature": "h_dth_4w_sum",
-            "value": 0.0139
-          },
-          {
             "feature": "h_usdtry_pct",
             "value": 0.0085
+          },
+          {
+            "feature": "h_dth_4w_sum",
+            "value": 0.0045
           }
         ]
       },
@@ -588,7 +588,7 @@
       "p_holm_search": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 3.9709,
+        "rmse_model": 3.9708,
         "rmse_ar1": 3.9661,
         "rmse_rw": 4.0459,
         "rmse_alt": 4.2144,
@@ -599,23 +599,23 @@
         "ratio_best": 1.001,
         "best_bench": "ar1",
         "dm_vs_ar1": {
-          "stat": -0.102,
-          "p": 0.5405,
+          "stat": -0.101,
+          "p": 0.54,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": 0.48,
-          "p": 0.3166,
+          "stat": 0.481,
+          "p": 0.3165,
           "n": 47
         },
         "dm_vs_alt": {
           "stat": 1.281,
-          "p": 0.1034,
+          "p": 0.1033,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -0.102,
-          "p": 0.5405,
+          "stat": -0.101,
+          "p": 0.54,
           "n": 47
         },
         "hit_model": 0.574,
@@ -638,8 +638,8 @@
           "n": 47
         },
         "dm_vs_hard": {
-          "stat": -1.05,
-          "p": 0.8505,
+          "stat": -1.049,
+          "p": 0.8502,
           "n": 47
         },
         "hit_hard": 0.574,
@@ -656,9 +656,9 @@
         "expected_days": 15,
         "min_days": 5,
         "status": "ok",
-        "model": 88.165,
-        "model_lo": 85.063,
-        "model_hi": 92.485,
+        "model": 88.093,
+        "model_lo": 84.991,
+        "model_hi": 92.413,
         "ar1": 87.942,
         "ar1_lo": 84.669,
         "ar1_hi": 92.189,
@@ -668,19 +668,15 @@
         "alt": 89.18,
         "alt_lo": 85.523,
         "alt_hi": 93.804,
-        "delta_model": -1.257,
+        "delta_model": -1.329,
         "delta_ar1": -1.48,
         "delta_alt": -0.242,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 300,
         "contributions": [
           {
-            "feature": "h_dth_4w_sum",
-            "value": 0.0863
-          },
-          {
             "feature": "l_K5_gecim",
-            "value": 0.0639
+            "value": 0.0627
           },
           {
             "feature": "h_usdtry_pct",
@@ -688,17 +684,21 @@
           },
           {
             "feature": "l_I4_butce_istihdam",
-            "value": -0.0463
+            "value": -0.0419
           },
           {
             "feature": "h_kart_toplam_pct",
-            "value": -0.0266
+            "value": -0.0386
+          },
+          {
+            "feature": "h_dth_4w_sum",
+            "value": 0.0278
           }
         ],
-        "hard": 88.537,
-        "hard_lo": 84.912,
-        "hard_hi": 92.809,
-        "delta_hard": -0.885,
+        "hard": 88.419,
+        "hard_lo": 84.794,
+        "hard_hi": 92.691,
+        "delta_hard": -1.004,
         "alpha_hard": 1,
         "hard_contributions": [
           {
@@ -707,7 +707,7 @@
           },
           {
             "feature": "h_dth_4w_sum",
-            "value": 0.1799
+            "value": 0.0581
           },
           {
             "feature": "h_ihtiyac_faiz_diff",
@@ -715,7 +715,7 @@
           },
           {
             "feature": "h_kart_toplam_pct",
-            "value": 0.0074
+            "value": 0.0108
           }
         ]
       },
@@ -855,9 +855,9 @@
         "expected_days": 15,
         "min_days": 5,
         "status": "ok",
-        "model": 79.22,
-        "model_lo": 76.063,
-        "model_hi": 84.277,
+        "model": 79.228,
+        "model_lo": 76.07,
+        "model_hi": 84.285,
         "ar1": 79.199,
         "ar1_lo": 76.712,
         "ar1_hi": 84.267,
@@ -867,15 +867,15 @@
         "alt": 80.003,
         "alt_lo": 76.401,
         "alt_hi": 84.405,
-        "delta_model": -0.533,
+        "delta_model": -0.526,
         "delta_ar1": -0.554,
         "delta_alt": 0.249,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 3000,
         "contributions": [
           {
             "feature": "h_kart_toplam_pct",
-            "value": 0.015
+            "value": 0.0218
           },
           {
             "feature": "h_bist100_pct",
@@ -887,22 +887,22 @@
           },
           {
             "feature": "l_K1_istihdam",
-            "value": -0.0069
+            "value": -0.006
           },
           {
             "feature": "h_usdtry_pct",
             "value": 0.0044
           }
         ],
-        "hard": 79.226,
-        "hard_lo": 76.077,
-        "hard_hi": 84.369,
-        "delta_hard": -0.527,
+        "hard": 79.233,
+        "hard_lo": 76.084,
+        "hard_hi": 84.376,
+        "delta_hard": -0.521,
         "alpha_hard": 3000,
         "hard_contributions": [
           {
             "feature": "h_kart_toplam_pct",
-            "value": 0.015
+            "value": 0.0218
           },
           {
             "feature": "h_bist100_pct",
@@ -987,7 +987,7 @@
       "p_holm_search": 1.0,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 2.8303,
+        "rmse_model": 2.8302,
         "rmse_ar1": 2.7988,
         "rmse_rw": 2.667,
         "rmse_alt": 2.6336,
@@ -999,7 +999,7 @@
         "best_bench": "alt",
         "dm_vs_ar1": {
           "stat": -0.407,
-          "p": 0.6571,
+          "p": 0.657,
           "n": 47
         },
         "dm_vs_rw": {
@@ -1037,8 +1037,8 @@
           "n": 47
         },
         "dm_vs_hard": {
-          "stat": -0.625,
-          "p": 0.7324,
+          "stat": -0.624,
+          "p": 0.7322,
           "n": 47
         },
         "hit_hard": 0.468,
@@ -1055,9 +1055,9 @@
         "expected_days": 15,
         "min_days": 5,
         "status": "ok",
-        "model": 40.888,
-        "model_lo": 38.506,
-        "model_hi": 45.069,
+        "model": 40.882,
+        "model_lo": 38.5,
+        "model_hi": 45.063,
         "ar1": 40.826,
         "ar1_lo": 39.197,
         "ar1_hi": 44.981,
@@ -1067,19 +1067,15 @@
         "alt": 41.485,
         "alt_lo": 38.501,
         "alt_hi": 45.007,
-        "delta_model": -0.296,
+        "delta_model": -0.302,
         "delta_ar1": -0.358,
         "delta_alt": 0.301,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 3000,
         "contributions": [
           {
             "feature": "l_K6_risk_istahi",
-            "value": 0.0328
-          },
-          {
-            "feature": "h_dth_4w_sum",
-            "value": 0.0082
+            "value": 0.0335
           },
           {
             "feature": "h_bist100_pct",
@@ -1090,20 +1086,20 @@
             "value": 0.0047
           },
           {
+            "feature": "h_dth_4w_sum",
+            "value": 0.0025
+          },
+          {
             "feature": "l_I3_harcama_guveni",
-            "value": 0.0019
+            "value": 0.0021
           }
         ],
-        "hard": 40.895,
-        "hard_lo": 38.484,
-        "hard_hi": 44.604,
-        "delta_hard": -0.289,
+        "hard": 40.88,
+        "hard_lo": 38.468,
+        "hard_hi": 44.588,
+        "delta_hard": -0.304,
         "alpha_hard": 1000,
         "hard_contributions": [
-          {
-            "feature": "h_dth_4w_sum",
-            "value": 0.0225
-          },
           {
             "feature": "h_bist100_pct",
             "value": 0.0204
@@ -1111,6 +1107,10 @@
           {
             "feature": "h_usdtry_pct",
             "value": 0.0131
+          },
+          {
+            "feature": "h_dth_4w_sum",
+            "value": 0.007
           },
           {
             "feature": "h_mevduat_faiz_diff",
@@ -1184,10 +1184,10 @@
       "search_label": "zayif",
       "p_holm": 1.0,
       "p_holm_hard": 1.0,
-      "p_holm_search": 0.769,
+      "p_holm_search": 0.766,
       "n_oos": 47,
       "metrics": {
-        "rmse_model": 3.6862,
+        "rmse_model": 3.686,
         "rmse_ar1": 3.7089,
         "rmse_rw": 3.4585,
         "rmse_alt": 3.6332,
@@ -1198,23 +1198,23 @@
         "ratio_best": 1.066,
         "best_bench": "rw",
         "dm_vs_ar1": {
-          "stat": 0.187,
-          "p": 0.4262,
+          "stat": 0.189,
+          "p": 0.4254,
           "n": 47
         },
         "dm_vs_rw": {
-          "stat": -1.129,
-          "p": 0.8676,
+          "stat": -1.128,
+          "p": 0.8673,
           "n": 47
         },
         "dm_vs_alt": {
-          "stat": -0.372,
-          "p": 0.644,
+          "stat": -0.37,
+          "p": 0.6433,
           "n": 47
         },
         "dm_vs_best": {
-          "stat": -1.129,
-          "p": 0.8676,
+          "stat": -1.128,
+          "p": 0.8673,
           "n": 47
         },
         "hit_model": 0.478,
@@ -1237,8 +1237,8 @@
           "n": 47
         },
         "dm_vs_hard": {
-          "stat": 1.45,
-          "p": 0.0769,
+          "stat": 1.452,
+          "p": 0.0766,
           "n": 47
         },
         "hit_hard": 0.37,
@@ -1255,9 +1255,9 @@
         "expected_days": 15,
         "min_days": 5,
         "status": "ok",
-        "model": 43.869,
-        "model_lo": 38.734,
-        "model_hi": 45.005,
+        "model": 43.768,
+        "model_lo": 38.633,
+        "model_hi": 44.904,
         "ar1": 43.414,
         "ar1_lo": 38.267,
         "ar1_hi": 44.669,
@@ -1267,23 +1267,19 @@
         "alt": 43.71,
         "alt_lo": 38.862,
         "alt_hi": 45.093,
-        "delta_model": 0.629,
+        "delta_model": 0.528,
         "delta_ar1": 0.174,
         "delta_alt": 0.47,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 30,
         "contributions": [
           {
             "feature": "d_K5_gecim",
-            "value": 0.6821
+            "value": 0.6705
           },
           {
             "feature": "d_I4_butce_istihdam",
-            "value": -0.4119
-          },
-          {
-            "feature": "h_kart_market_pct",
-            "value": 0.1678
+            "value": -0.4581
           },
           {
             "feature": "h_aofm_diff",
@@ -1292,12 +1288,16 @@
           {
             "feature": "h_usdtry_pct",
             "value": -0.1194
+          },
+          {
+            "feature": "d_K3_makro",
+            "value": 0.1141
           }
         ],
-        "hard": 43.541,
-        "hard_lo": 37.989,
-        "hard_hi": 45.194,
-        "delta_hard": 0.301,
+        "hard": 43.53,
+        "hard_lo": 37.979,
+        "hard_hi": 45.184,
+        "delta_hard": 0.29,
         "alpha_hard": 1,
         "hard_contributions": [
           {
@@ -1310,11 +1310,11 @@
           },
           {
             "feature": "h_kart_market_pct",
-            "value": 0.0725
+            "value": 0.0199
           },
           {
             "feature": "h_dth_4w_sum",
-            "value": -0.0592
+            "value": -0.0169
           }
         ]
       },
@@ -1455,9 +1455,9 @@
         "expected_days": 10,
         "min_days": 3,
         "status": "ok",
-        "model": 24.184,
-        "model_lo": 22.625,
-        "model_hi": 25.399,
+        "model": 24.132,
+        "model_lo": 22.573,
+        "model_hi": 25.348,
         "ar1": 24.187,
         "ar1_lo": 22.679,
         "ar1_hi": 25.418,
@@ -1467,46 +1467,42 @@
         "alt": 24.134,
         "alt_lo": 22.132,
         "alt_hi": 25.02,
-        "delta_model": 0.144,
+        "delta_model": 0.092,
         "delta_ar1": 0.147,
         "delta_alt": 0.094,
-        "n_days": 8,
+        "n_days": 9,
         "alpha": 30,
         "contributions": [
-          {
-            "feature": "h_dth_4w_sum",
-            "value": 0.0683
-          },
           {
             "feature": "h_usdtry_pct",
             "value": -0.0524
           },
           {
             "feature": "d_K7_politika_belirsizlik",
-            "value": 0.0434
+            "value": 0.0445
           },
           {
             "feature": "h_bist100_pct",
             "value": -0.0424
           },
           {
+            "feature": "h_dth_4w_sum",
+            "value": 0.0233
+          },
+          {
             "feature": "d_K4_guvenli_liman",
-            "value": -0.0101
+            "value": -0.0168
           }
         ],
-        "hard": 24.162,
-        "hard_lo": 22.459,
-        "hard_hi": 25.333,
-        "delta_hard": 0.122,
+        "hard": 24.141,
+        "hard_lo": 22.438,
+        "hard_hi": 25.312,
+        "delta_hard": 0.101,
         "alpha_hard": 100,
         "hard_contributions": [
           {
             "feature": "h_bist100_pct",
             "value": -0.0386
-          },
-          {
-            "feature": "h_dth_4w_sum",
-            "value": 0.0319
           },
           {
             "feature": "h_usdtry_pct",
@@ -1515,6 +1511,10 @@
           {
             "feature": "h_aofm_diff",
             "value": 0.0143
+          },
+          {
+            "feature": "h_dth_4w_sum",
+            "value": 0.0109
           }
         ]
       },
@@ -1637,7 +1637,7 @@
         },
         "dm_vs_hard": {
           "stat": 0.002,
-          "p": 0.4993,
+          "p": 0.4994,
           "n": 47
         },
         "hit_hard": 0.745,
@@ -1654,7 +1654,7 @@
         "expected_days": 31,
         "min_days": 10,
         "status": "özellik penceresinde yeterli veri yok",
-        "n_days": 8
+        "n_days": 9
       },
       "last_shadow": {
         "series_id": "tufe_aylik",
@@ -1722,7 +1722,7 @@
       "p_holm_search": 1.0,
       "n_oos": 46,
       "metrics": {
-        "rmse_model": 29.6009,
+        "rmse_model": 29.6013,
         "rmse_ar1": 34.4229,
         "rmse_rw": 45.2321,
         "rmse_alt": 30.1813,
@@ -1743,12 +1743,12 @@
           "n": 46
         },
         "dm_vs_alt": {
-          "stat": 0.34,
+          "stat": 0.339,
           "p": 0.3679,
           "n": 46
         },
         "dm_vs_best": {
-          "stat": 0.34,
+          "stat": 0.339,
           "p": 0.3679,
           "n": 46
         },
@@ -1790,9 +1790,9 @@
         "expected_days": 30,
         "min_days": 9,
         "status": "ok",
-        "model": 134.956,
-        "model_lo": 97.079,
-        "model_hi": 162.623,
+        "model": 134.989,
+        "model_lo": 97.102,
+        "model_hi": 162.656,
         "ar1": 129.295,
         "ar1_lo": 89.138,
         "ar1_hi": 158.478,
@@ -1802,7 +1802,7 @@
         "alt": 137.072,
         "alt_lo": 99.135,
         "alt_hi": 162.378,
-        "delta_model": 3.884,
+        "delta_model": 3.917,
         "delta_ar1": -1.777,
         "delta_alt": 6.0,
         "n_days": 30,
@@ -1810,11 +1810,11 @@
         "contributions": [
           {
             "feature": "l_I1_konut_niyeti_lag1",
-            "value": -3.3307
+            "value": -3.3238
           },
           {
             "feature": "l_I1_konut_niyeti",
-            "value": 0.4107
+            "value": 0.4368
           },
           {
             "feature": "h_usdtry_pct",
@@ -1878,173 +1878,112 @@
       "p_holm": 1.0,
       "p_holm_hard": 1.0,
       "p_holm_search": 1.0,
-      "n_oos": 73,
+      "n_oos": 74,
       "metrics": {
-        "rmse_model": 0.7294,
-        "rmse_ar1": 1.1369,
-        "rmse_rw": 1.873,
-        "rmse_alt": 0.7476,
+        "rmse_model": 0.7279,
+        "rmse_ar1": 1.1307,
+        "rmse_rw": 1.8662,
+        "rmse_alt": 0.7426,
         "alt_name": "weekly_seasonal",
-        "ratio_ar1": 0.642,
-        "ratio_rw": 0.389,
-        "ratio_alt": 0.976,
-        "ratio_best": 0.976,
+        "ratio_ar1": 0.644,
+        "ratio_rw": 0.39,
+        "ratio_alt": 0.98,
+        "ratio_best": 0.98,
         "best_bench": "alt",
         "dm_vs_ar1": {
-          "stat": 4.112,
+          "stat": 4.095,
           "p": 0.0001,
-          "n": 73
+          "n": 74
         },
         "dm_vs_rw": {
-          "stat": 7.743,
+          "stat": 7.774,
           "p": 0.0,
-          "n": 73
+          "n": 74
         },
         "dm_vs_alt": {
-          "stat": 0.963,
-          "p": 0.1693,
-          "n": 73
+          "stat": 0.764,
+          "p": 0.2238,
+          "n": 74
         },
         "dm_vs_best": {
-          "stat": 0.963,
-          "p": 0.1693,
-          "n": 73
+          "stat": 0.764,
+          "p": 0.2238,
+          "n": 74
         },
-        "hit_model": 0.918,
-        "hit_ar1": 0.753,
-        "hit_alt": 0.918,
-        "coverage": 0.699,
+        "hit_model": 0.919,
+        "hit_ar1": 0.757,
+        "hit_alt": 0.919,
+        "coverage": 0.703,
         "start": "2025-07-11",
-        "end": "2026-11-27",
+        "end": "2026-12-04",
         "target_type": "weekly_seasonal",
         "frequency": "weekly",
         "n_hard": 4,
         "n_search": 3,
-        "rmse_hard": 0.7433,
+        "rmse_hard": 0.7382,
         "ratio_hard_vs_best": 0.994,
-        "ratio_hard_vs_rw": 0.397,
-        "ratio_vs_hard": 0.981,
+        "ratio_hard_vs_rw": 0.396,
+        "ratio_vs_hard": 0.986,
         "dm_hard_vs_best": {
-          "stat": 0.322,
-          "p": 0.3742,
-          "n": 73
+          "stat": 0.321,
+          "p": 0.3745,
+          "n": 74
         },
         "dm_vs_hard": {
-          "stat": 0.726,
-          "p": 0.235,
-          "n": 73
+          "stat": 0.533,
+          "p": 0.2977,
+          "n": 74
         },
-        "hit_hard": 0.904,
-        "coverage_hard": 0.712
+        "hit_hard": 0.905,
+        "coverage_hard": 0.716
       },
       "live": {
-        "month": "2026-12-04",
+        "month": "2026-12-11",
         "frequency": "weekly",
         "target_type": "weekly_seasonal",
         "alt_name": "weekly_seasonal",
-        "last_actual": 1.995,
-        "last_month": "2026-11-27",
-        "last_delta": 2.934,
+        "last_actual": 0.717,
+        "last_month": "2026-12-04",
+        "last_delta": -1.278,
         "expected_days": 7,
         "min_days": 3,
-        "status": "ok",
-        "model": 0.097,
-        "model_lo": -0.936,
-        "model_hi": 0.867,
-        "ar1": 0.212,
-        "ar1_lo": -1.297,
-        "ar1_hi": 1.504,
-        "rw": 1.995,
-        "rw_lo": -0.484,
-        "rw_hi": 4.442,
-        "alt": 0.692,
-        "alt_lo": -0.328,
-        "alt_hi": 1.546,
-        "delta_model": -1.898,
-        "delta_ar1": -1.783,
-        "delta_alt": -1.303,
-        "n_days": 7,
-        "alpha": 1,
-        "contributions": [
-          {
-            "feature": "h_aofm_diff",
-            "value": -0.3483
-          },
-          {
-            "feature": "l_K2_borc",
-            "value": -0.3297
-          },
-          {
-            "feature": "l_I2_kredi_likidite",
-            "value": 0.1047
-          },
-          {
-            "feature": "h_kart_toplam_pct",
-            "value": -0.0561
-          },
-          {
-            "feature": "l_I3_harcama_guveni",
-            "value": -0.0333
-          }
-        ],
-        "hard": 0.676,
-        "hard_lo": -0.341,
-        "hard_hi": 1.506,
-        "delta_hard": -1.319,
-        "alpha_hard": 3000,
-        "hard_contributions": [
-          {
-            "feature": "h_aofm_diff",
-            "value": -0.0162
-          },
-          {
-            "feature": "h_kart_toplam_pct",
-            "value": -0.002
-          },
-          {
-            "feature": "h_ihtiyac_faiz_diff",
-            "value": -0.0006
-          },
-          {
-            "feature": "h_usdtry_pct",
-            "value": 0.0001
-          }
-        ]
+        "status": "EVDS öncü verisi henüz eksik",
+        "n_days": 5
       },
       "last_shadow": {
         "series_id": "bddk_tuketici_kredileri",
         "name": "Tüketici kredileri ve kredi kartı (haftalık değişim)",
         "unit": "%",
         "frequency": "weekly",
-        "month": "2026-11-27",
+        "month": "2026-12-04",
         "method_version": "v0.4",
-        "first_issued_at": "2026-12-02T20:32:10Z",
-        "last_issued_at": "2026-12-03T05:30:01Z",
-        "n_vintages": 3,
+        "first_issued_at": "2026-12-03T17:37:59Z",
+        "last_issued_at": "2026-12-10T06:00:48Z",
+        "n_vintages": 19,
         "n_days": 7,
         "expected_days": 7,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "weekly_seasonal",
-        "model": 1.452,
-        "model_lo": 0.421,
-        "model_hi": 2.228,
-        "hard": 1.668,
-        "ar1": 1.163,
-        "rw": -0.939,
-        "alt": 1.781,
-        "headline_pred": 1.781,
+        "model": 0.097,
+        "model_lo": -0.936,
+        "model_hi": 0.867,
+        "hard": 0.676,
+        "ar1": 0.212,
+        "rw": 1.995,
+        "alt": 0.692,
+        "headline_pred": 0.692,
         "status": "aciklandi",
-        "release_seen_at": "2026-12-03T12:47:23Z",
-        "prev_actual": -0.939,
-        "actual": 1.995,
-        "actual_delta": 2.934,
-        "err_model": 0.543,
-        "err_hard": 0.327,
-        "err_ar1": 0.832,
-        "err_rw": 2.934,
-        "err_alt": 0.214,
-        "err_headline": 0.214,
+        "release_seen_at": "2026-12-10T12:13:06Z",
+        "prev_actual": 1.995,
+        "actual": 0.717,
+        "actual_delta": -1.278,
+        "err_model": 0.62,
+        "err_hard": 0.041,
+        "err_ar1": 0.505,
+        "err_rw": -1.278,
+        "err_alt": 0.025,
+        "err_headline": 0.025,
         "in_interval": true,
         "dir_model": true,
         "dir_ar1": true,
@@ -2056,25 +1995,65 @@
   ],
   "shadow": {
     "summary": {
-      "n_settled": 9,
-      "n_pending": 9,
+      "n_settled": 10,
+      "n_pending": 8,
       "months": [
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ],
-      "in_interval": 9,
+      "in_interval": 10,
       "in_interval_rate": 1.0,
       "wins": {
         "model": 2,
         "hard": 0,
         "ar1": 2,
         "rw": 4,
-        "alt": 1
+        "alt": 2
       },
-      "dir_model_hits": 4,
-      "dir_ar1_hits": 4,
-      "dir_total": 9
+      "dir_model_hits": 5,
+      "dir_ar1_hits": 5,
+      "dir_total": 10
     },
     "records": [
+      {
+        "series_id": "bddk_tuketici_kredileri",
+        "name": "Tüketici kredileri ve kredi kartı (haftalık değişim)",
+        "unit": "%",
+        "frequency": "weekly",
+        "month": "2026-12-04",
+        "method_version": "v0.4",
+        "first_issued_at": "2026-12-03T17:37:59Z",
+        "last_issued_at": "2026-12-10T06:00:48Z",
+        "n_vintages": 19,
+        "n_days": 7,
+        "expected_days": 7,
+        "label": "yok",
+        "headline_model": "alt",
+        "alt_name": "weekly_seasonal",
+        "model": 0.097,
+        "model_lo": -0.936,
+        "model_hi": 0.867,
+        "hard": 0.676,
+        "ar1": 0.212,
+        "rw": 1.995,
+        "alt": 0.692,
+        "headline_pred": 0.692,
+        "status": "aciklandi",
+        "release_seen_at": "2026-12-10T12:13:06Z",
+        "prev_actual": 1.995,
+        "actual": 0.717,
+        "actual_delta": -1.278,
+        "err_model": 0.62,
+        "err_hard": 0.041,
+        "err_ar1": 0.505,
+        "err_rw": -1.278,
+        "err_alt": 0.025,
+        "err_headline": 0.025,
+        "in_interval": true,
+        "dir_model": true,
+        "dir_ar1": true,
+        "winner": "alt"
+      },
       {
         "series_id": "bddk_tuketici_kredileri",
         "name": "Tüketici kredileri ve kredi kartı (haftalık değişim)",
@@ -2429,31 +2408,6 @@
     ],
     "pending": [
       {
-        "series_id": "bddk_tuketici_kredileri",
-        "name": "Tüketici kredileri ve kredi kartı (haftalık değişim)",
-        "unit": "%",
-        "frequency": "weekly",
-        "month": "2026-12-04",
-        "method_version": "v0.4",
-        "first_issued_at": "2026-12-03T17:37:59Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 19,
-        "n_days": 7,
-        "expected_days": 7,
-        "label": "yok",
-        "headline_model": "alt",
-        "alt_name": "weekly_seasonal",
-        "model": 0.097,
-        "model_lo": -0.936,
-        "model_hi": 0.867,
-        "hard": 0.676,
-        "ar1": 0.212,
-        "rw": 1.995,
-        "alt": 0.692,
-        "headline_pred": 0.692,
-        "status": "bekliyor"
-      },
-      {
         "series_id": "tge_headline",
         "name": "Tüketici güven endeksi",
         "unit": "endeks",
@@ -2461,21 +2415,21 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-06T12:08:50Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 12,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 13,
+        "n_days": 9,
         "expected_days": 15,
         "label": "yok",
         "headline_model": "hard",
         "alt_name": "ar1_diff",
-        "model": 86.053,
-        "model_lo": 84.08,
-        "model_hi": 89.042,
-        "hard": 86.048,
+        "model": 86.051,
+        "model_lo": 84.079,
+        "model_hi": 89.04,
+        "hard": 86.045,
         "ar1": 86.029,
         "rw": 86.811,
         "alt": 86.764,
-        "headline_pred": 86.048,
+        "headline_pred": 86.045,
         "status": "bekliyor"
       },
       {
@@ -2486,17 +2440,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-06T12:08:50Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 12,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 13,
+        "n_days": 9,
         "expected_days": 15,
         "label": "yok",
         "headline_model": "ar1",
         "alt_name": "ar1_diff",
-        "model": 83.406,
-        "model_lo": 80.211,
-        "model_hi": 88.776,
-        "hard": 83.214,
+        "model": 83.258,
+        "model_lo": 80.063,
+        "model_hi": 88.628,
+        "hard": 83.205,
         "ar1": 83.182,
         "rw": 84.132,
         "alt": 84.256,
@@ -2511,17 +2465,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-06T12:08:50Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 12,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 13,
+        "n_days": 9,
         "expected_days": 15,
         "label": "yok",
         "headline_model": "ar1",
         "alt_name": "ar1_diff",
-        "model": 88.165,
-        "model_lo": 85.063,
-        "model_hi": 92.485,
-        "hard": 88.537,
+        "model": 88.093,
+        "model_lo": 84.991,
+        "model_hi": 92.413,
+        "hard": 88.419,
         "ar1": 87.942,
         "rw": 89.422,
         "alt": 89.18,
@@ -2536,17 +2490,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-06T12:08:50Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 12,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 13,
+        "n_days": 9,
         "expected_days": 15,
         "label": "yok",
         "headline_model": "rw",
         "alt_name": "ar1_diff",
-        "model": 79.22,
-        "model_lo": 76.063,
-        "model_hi": 84.277,
-        "hard": 79.226,
+        "model": 79.228,
+        "model_lo": 76.07,
+        "model_hi": 84.285,
+        "hard": 79.233,
         "ar1": 79.199,
         "rw": 79.754,
         "alt": 80.003,
@@ -2561,17 +2515,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-06T12:08:50Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 12,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 13,
+        "n_days": 9,
         "expected_days": 15,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "ar1_diff",
-        "model": 40.888,
-        "model_lo": 38.506,
-        "model_hi": 45.069,
-        "hard": 40.895,
+        "model": 40.882,
+        "model_lo": 38.5,
+        "model_hi": 45.063,
+        "hard": 40.88,
         "ar1": 40.826,
         "rw": 41.184,
         "alt": 41.485,
@@ -2586,17 +2540,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-06T12:08:50Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 12,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 13,
+        "n_days": 9,
         "expected_days": 15,
         "label": "yok",
         "headline_model": "rw",
         "alt_name": "ar1_level",
-        "model": 43.869,
-        "model_lo": 38.734,
-        "model_hi": 45.005,
-        "hard": 43.541,
+        "model": 43.768,
+        "model_lo": 38.633,
+        "model_hi": 44.904,
+        "hard": 43.53,
         "ar1": 43.414,
         "rw": 43.24,
         "alt": 43.71,
@@ -2611,17 +2565,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-04T12:15:57Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 17,
-        "n_days": 8,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 18,
+        "n_days": 9,
         "expected_days": 10,
         "label": "yok",
         "headline_model": "ar1",
         "alt_name": "ar1_level",
-        "model": 24.184,
-        "model_lo": 22.625,
-        "model_hi": 25.399,
-        "hard": 24.162,
+        "model": 24.132,
+        "model_lo": 22.573,
+        "model_hi": 25.348,
+        "hard": 24.141,
         "ar1": 24.187,
         "rw": 24.04,
         "alt": 24.134,
@@ -2636,16 +2590,16 @@
         "month": "2026-11",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-02T20:32:10Z",
-        "last_issued_at": "2026-12-10T06:00:48Z",
-        "n_vintages": 23,
+        "last_issued_at": "2026-12-10T12:14:07Z",
+        "n_vintages": 24,
         "n_days": 30,
         "expected_days": 30,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "sar1",
-        "model": 134.956,
-        "model_lo": 97.079,
-        "model_hi": 162.623,
+        "model": 134.989,
+        "model_lo": 97.102,
+        "model_hi": 162.656,
         "hard": 136.982,
         "ar1": 129.295,
         "rw": 131.072,
@@ -2776,18 +2730,18 @@
         "in_interval_rate": 1.0
       },
       "bddk_tuketici_kredileri": {
-        "n_months": 1,
-        "last_month": "2026-11-27",
-        "mae_model": 0.543,
-        "mae_hard": 0.327,
-        "mae_ar1": 0.832,
-        "mae_rw": 2.934,
-        "mae_alt": 0.214,
-        "rmse_model": 0.543,
-        "rmse_hard": 0.327,
-        "rmse_ar1": 0.832,
-        "rmse_rw": 2.934,
-        "rmse_alt": 0.214,
+        "n_months": 2,
+        "last_month": "2026-12-04",
+        "mae_model": 0.582,
+        "mae_hard": 0.184,
+        "mae_ar1": 0.668,
+        "mae_rw": 2.106,
+        "mae_alt": 0.119,
+        "rmse_model": 0.583,
+        "rmse_hard": 0.233,
+        "rmse_ar1": 0.688,
+        "rmse_rw": 2.263,
+        "rmse_alt": 0.152,
         "in_interval_rate": 1.0
       }
     }
