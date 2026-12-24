@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T12:07:58.431680+00:00",
-  "as_of": "2026-12-24T12:07:58.431692+00:00",
+  "generated_at": "2026-12-24T12:44:45.969968+00:00",
+  "as_of": "2026-12-24T12:44:45.969982+00:00",
   "method_version": "v0.4",
   "stations": {
     "evds": {
@@ -2477,8 +2477,8 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-11T12:44:02Z",
-        "last_issued_at": "2026-12-24T12:08:12Z",
-        "n_vintages": 40,
+        "last_issued_at": "2026-12-24T12:44:58Z",
+        "n_vintages": 41,
         "n_days": 23,
         "expected_days": 31,
         "label": "yok",
@@ -2502,8 +2502,8 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-18T11:33:56Z",
-        "last_issued_at": "2026-12-24T12:08:12Z",
-        "n_vintages": 19,
+        "last_issued_at": "2026-12-24T12:44:58Z",
+        "n_vintages": 20,
         "n_days": 23,
         "expected_days": 31,
         "label": "yok",
