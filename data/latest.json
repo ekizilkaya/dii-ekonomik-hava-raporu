@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T12:44:45.969968+00:00",
-  "as_of": "2026-12-24T12:44:45.969982+00:00",
+  "generated_at": "2026-12-24T20:56:16.413399+00:00",
+  "as_of": "2026-12-24T20:56:16.413416+00:00",
   "method_version": "v0.4",
   "stations": {
     "evds": {
@@ -1424,9 +1424,9 @@
         "expected_days": 31,
         "min_days": 10,
         "status": "ok",
-        "model": 189.415,
-        "model_lo": 152.92,
-        "model_hi": 217.026,
+        "model": 189.387,
+        "model_lo": 152.891,
+        "model_hi": 216.997,
         "ar1": 129.04,
         "ar1_lo": 88.951,
         "ar1_hi": 157.831,
@@ -1436,7 +1436,7 @@
         "alt": 183.132,
         "alt_lo": 145.343,
         "alt_hi": 208.371,
-        "delta_model": 59.248,
+        "delta_model": 59.22,
         "delta_ar1": -1.127,
         "delta_alt": 52.965,
         "n_days": 23,
@@ -1460,13 +1460,13 @@
           },
           {
             "feature": "h_konut_faiz_diff",
-            "value": 0.0929
+            "value": 0.064
           }
         ],
-        "hard": 182.934,
-        "hard_lo": 142.732,
-        "hard_hi": 207.357,
-        "delta_hard": 52.767,
+        "hard": 182.93,
+        "hard_lo": 142.728,
+        "hard_hi": 207.354,
+        "delta_hard": 52.763,
         "alpha_hard": 3000,
         "hard_contributions": [
           {
@@ -1479,7 +1479,7 @@
           },
           {
             "feature": "h_konut_faiz_diff",
-            "value": 0.0119
+            "value": 0.0082
           }
         ]
       },
@@ -1619,8 +1619,69 @@
         "last_delta": -1.281,
         "expected_days": 7,
         "min_days": 3,
-        "status": "EVDS öncü verisi henüz eksik",
-        "n_days": 5
+        "status": "ok",
+        "model": 1.596,
+        "model_lo": 0.57,
+        "model_hi": 2.345,
+        "ar1": 1.217,
+        "ar1_lo": -0.465,
+        "ar1_hi": 2.445,
+        "rw": -1.145,
+        "rw_lo": -3.61,
+        "rw_hi": 1.294,
+        "alt": 1.816,
+        "alt_lo": 0.817,
+        "alt_hi": 2.661,
+        "delta_model": 2.74,
+        "delta_ar1": 2.362,
+        "delta_alt": 2.96,
+        "n_days": 5,
+        "alpha": 30,
+        "contributions": [
+          {
+            "feature": "l_K2_borc",
+            "value": -0.2065
+          },
+          {
+            "feature": "l_I2_kredi_likidite",
+            "value": 0.0631
+          },
+          {
+            "feature": "h_kart_toplam_pct",
+            "value": -0.0599
+          },
+          {
+            "feature": "h_ihtiyac_faiz_diff",
+            "value": 0.0297
+          },
+          {
+            "feature": "h_aofm_diff",
+            "value": -0.0089
+          }
+        ],
+        "hard": 1.813,
+        "hard_lo": 0.836,
+        "hard_hi": 2.607,
+        "delta_hard": 2.958,
+        "alpha_hard": 3000,
+        "hard_contributions": [
+          {
+            "feature": "h_kart_toplam_pct",
+            "value": -0.0026
+          },
+          {
+            "feature": "h_ihtiyac_faiz_diff",
+            "value": 0.0019
+          },
+          {
+            "feature": "h_aofm_diff",
+            "value": -0.0005
+          },
+          {
+            "feature": "h_usdtry_pct",
+            "value": 0.0
+          }
+        ]
       },
       "last_shadow": {
         "series_id": "bddk_tuketici_kredileri",
@@ -1668,7 +1729,7 @@
   "shadow": {
     "summary": {
       "n_settled": 20,
-      "n_pending": 2,
+      "n_pending": 3,
       "months": [
         "2026-11",
         "2026-12"
@@ -2470,6 +2531,31 @@
     ],
     "pending": [
       {
+        "series_id": "bddk_tuketici_kredileri",
+        "name": "Tüketici kredileri ve kredi kartı (haftalık değişim)",
+        "unit": "%",
+        "frequency": "weekly",
+        "month": "2026-12-25",
+        "method_version": "v0.4",
+        "first_issued_at": "2026-12-24T20:56:34Z",
+        "last_issued_at": "2026-12-24T20:56:34Z",
+        "n_vintages": 1,
+        "n_days": 5,
+        "expected_days": 7,
+        "label": "yok",
+        "headline_model": "alt",
+        "alt_name": "weekly_seasonal",
+        "model": 1.596,
+        "model_lo": 0.57,
+        "model_hi": 2.345,
+        "hard": 1.813,
+        "ar1": 1.217,
+        "rw": -1.145,
+        "alt": 1.816,
+        "headline_pred": 1.816,
+        "status": "bekliyor"
+      },
+      {
         "series_id": "tufe_aylik",
         "name": "TÜFE aylık değişim",
         "unit": "%",
@@ -2477,8 +2563,8 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-11T12:44:02Z",
-        "last_issued_at": "2026-12-24T12:44:58Z",
-        "n_vintages": 41,
+        "last_issued_at": "2026-12-24T20:56:34Z",
+        "n_vintages": 42,
         "n_days": 23,
         "expected_days": 31,
         "label": "yok",
@@ -2502,17 +2588,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-18T11:33:56Z",
-        "last_issued_at": "2026-12-24T12:44:58Z",
-        "n_vintages": 20,
+        "last_issued_at": "2026-12-24T20:56:34Z",
+        "n_vintages": 21,
         "n_days": 23,
         "expected_days": 31,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "sar1",
-        "model": 189.415,
-        "model_lo": 152.92,
-        "model_hi": 217.026,
-        "hard": 182.934,
+        "model": 189.387,
+        "model_lo": 152.891,
+        "model_hi": 216.997,
+        "hard": 182.93,
         "ar1": 129.04,
         "rw": 130.167,
         "alt": 183.132,
