@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T20:15:52.918128+00:00",
-  "as_of": "2026-12-27T20:15:52.918138+00:00",
+  "generated_at": "2026-12-28T14:44:51.456125+00:00",
+  "as_of": "2026-12-28T14:44:51.456145+00:00",
   "method_version": "v0.4",
   "stations": {
     "evds": {
@@ -29,7 +29,7 @@
     "trends_end": "2026-12-26",
     "signal_start": "2018-11-02",
     "indicators_start": "2014-01-02",
-    "indicators_end": "2026-12-25",
+    "indicators_end": "2026-12-28",
     "indicators_count": 10
   },
   "headline": {
@@ -1229,7 +1229,7 @@
         "status": "ok",
         "model": 1.506,
         "model_lo": -0.097,
-        "model_hi": 4.325,
+        "model_hi": 4.326,
         "ar1": 1.695,
         "ar1_lo": -0.026,
         "ar1_hi": 4.843,
@@ -1255,7 +1255,7 @@
           },
           {
             "feature": "h_usdtry_pct",
-            "value": -0.0063
+            "value": -0.006
           },
           {
             "feature": "h_kart_market_pct",
@@ -1267,7 +1267,7 @@
           }
         ],
         "hard": 1.481,
-        "hard_lo": -0.103,
+        "hard_lo": -0.102,
         "hard_hi": 3.895,
         "delta_hard": 0.373,
         "alpha_hard": 3000,
@@ -1278,7 +1278,7 @@
           },
           {
             "feature": "h_usdtry_pct",
-            "value": -0.0064
+            "value": -0.0061
           },
           {
             "feature": "h_kart_market_pct",
@@ -1424,9 +1424,9 @@
         "expected_days": 31,
         "min_days": 10,
         "status": "ok",
-        "model": 190.315,
-        "model_lo": 153.829,
-        "model_hi": 217.925,
+        "model": 190.339,
+        "model_lo": 153.853,
+        "model_hi": 217.949,
         "ar1": 129.04,
         "ar1_lo": 88.951,
         "ar1_hi": 157.831,
@@ -1436,7 +1436,7 @@
         "alt": 183.132,
         "alt_lo": 145.343,
         "alt_hi": 208.371,
-        "delta_model": 60.148,
+        "delta_model": 60.172,
         "delta_ar1": -1.127,
         "delta_alt": 52.965,
         "n_days": 26,
@@ -1452,7 +1452,7 @@
           },
           {
             "feature": "h_usdtry_pct",
-            "value": -0.4385
+            "value": -0.4148
           },
           {
             "feature": "l_I1_konut_niyeti_lag1",
@@ -1463,10 +1463,10 @@
             "value": 0.064
           }
         ],
-        "hard": 182.932,
-        "hard_lo": 142.73,
-        "hard_hi": 207.355,
-        "delta_hard": 52.765,
+        "hard": 182.934,
+        "hard_lo": 142.732,
+        "hard_hi": 207.357,
+        "delta_hard": 52.767,
         "alpha_hard": 3000,
         "hard_contributions": [
           {
@@ -1475,7 +1475,7 @@
           },
           {
             "feature": "h_usdtry_pct",
-            "value": -0.0313
+            "value": -0.0296
           },
           {
             "feature": "h_konut_faiz_diff",
@@ -2538,8 +2538,8 @@
         "month": "2026-12-25",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-24T20:56:34Z",
-        "last_issued_at": "2026-12-27T20:16:14Z",
-        "n_vintages": 10,
+        "last_issued_at": "2026-12-28T14:45:01Z",
+        "n_vintages": 11,
         "n_days": 7,
         "expected_days": 7,
         "label": "yok",
@@ -2563,8 +2563,8 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-11T12:44:02Z",
-        "last_issued_at": "2026-12-27T20:16:14Z",
-        "n_vintages": 51,
+        "last_issued_at": "2026-12-28T14:45:01Z",
+        "n_vintages": 52,
         "n_days": 26,
         "expected_days": 31,
         "label": "yok",
@@ -2572,7 +2572,7 @@
         "alt_name": "sar1",
         "model": 1.506,
         "model_lo": -0.097,
-        "model_hi": 4.325,
+        "model_hi": 4.326,
         "hard": 1.481,
         "ar1": 1.695,
         "rw": 1.108,
@@ -2588,17 +2588,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-18T11:33:56Z",
-        "last_issued_at": "2026-12-27T20:16:14Z",
-        "n_vintages": 30,
+        "last_issued_at": "2026-12-28T14:45:01Z",
+        "n_vintages": 31,
         "n_days": 26,
         "expected_days": 31,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "sar1",
-        "model": 190.315,
-        "model_lo": 153.829,
-        "model_hi": 217.925,
-        "hard": 182.932,
+        "model": 190.339,
+        "model_lo": 153.853,
+        "model_hi": 217.949,
+        "hard": 182.934,
         "ar1": 129.04,
         "rw": 130.167,
         "alt": 183.132,
