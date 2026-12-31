@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T13:24:48.302114+00:00",
-  "as_of": "2026-12-31T13:24:48.302125+00:00",
+  "generated_at": "2026-12-31T21:38:46.388188+00:00",
+  "as_of": "2026-12-31T21:38:46.388202+00:00",
   "method_version": "v0.4",
   "stations": {
     "evds": {
@@ -1424,9 +1424,9 @@
         "expected_days": 31,
         "min_days": 10,
         "status": "ok",
-        "model": 189.378,
-        "model_lo": 152.892,
-        "model_hi": 216.988,
+        "model": 189.332,
+        "model_lo": 152.846,
+        "model_hi": 216.942,
         "ar1": 129.04,
         "ar1_lo": 88.951,
         "ar1_hi": 157.831,
@@ -1436,7 +1436,7 @@
         "alt": 183.132,
         "alt_lo": 145.343,
         "alt_hi": 208.371,
-        "delta_model": 59.211,
+        "delta_model": 59.165,
         "delta_ar1": -1.127,
         "delta_alt": 52.965,
         "n_days": 26,
@@ -1460,13 +1460,13 @@
           },
           {
             "feature": "h_konut_faiz_diff",
-            "value": 0.064
+            "value": 0.0178
           }
         ],
-        "hard": 182.847,
-        "hard_lo": 142.645,
-        "hard_hi": 207.27,
-        "delta_hard": 52.68,
+        "hard": 182.841,
+        "hard_lo": 142.639,
+        "hard_hi": 207.264,
+        "delta_hard": 52.674,
         "alpha_hard": 3000,
         "hard_contributions": [
           {
@@ -1479,7 +1479,7 @@
           },
           {
             "feature": "h_konut_faiz_diff",
-            "value": 0.0082
+            "value": 0.0023
           }
         ]
       },
@@ -2516,8 +2516,8 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-11T12:44:02Z",
-        "last_issued_at": "2026-12-31T13:25:09Z",
-        "n_vintages": 58,
+        "last_issued_at": "2026-12-31T21:38:58Z",
+        "n_vintages": 59,
         "n_days": 26,
         "expected_days": 31,
         "label": "yok",
@@ -2541,17 +2541,17 @@
         "month": "2026-12",
         "method_version": "v0.4",
         "first_issued_at": "2026-12-18T11:33:56Z",
-        "last_issued_at": "2026-12-31T13:25:09Z",
-        "n_vintages": 37,
+        "last_issued_at": "2026-12-31T21:38:58Z",
+        "n_vintages": 38,
         "n_days": 26,
         "expected_days": 31,
         "label": "yok",
         "headline_model": "alt",
         "alt_name": "sar1",
-        "model": 189.378,
-        "model_lo": 152.892,
-        "model_hi": 216.988,
-        "hard": 182.847,
+        "model": 189.332,
+        "model_lo": 152.846,
+        "model_hi": 216.942,
+        "hard": 182.841,
         "ar1": 129.04,
         "rw": 130.167,
         "alt": 183.132,
